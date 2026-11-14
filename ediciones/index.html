@@ -84,10 +84,10 @@
   }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
-<link rel="stylesheet" href="../assets/boletin.css?v=388b9a49">
+<link rel="preload" href="../assets/fuentes/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/boletin.css?v=6715248f">
+<link rel="alternate" type="application/rss+xml" title="¡Diay! Santa Ana" href="https://diaycostarica.com/feed.xml">
 </head>
 <body>
 
@@ -116,14 +116,13 @@
 
 <main class="wrap">
   <section class="encabezado">
-    <p class="encabezado__meta rise" style="--d:60">Archivo</p>
-    <h1 class="rise" style="--d:160">Todas las <em>ediciones</em></h1>
+    <h1 class="rise" style="--d:60">Todas las <em>ediciones</em></h1>
   </section>
 
   <section id="lista" tabindex="-1">
     <div class="ediciones">
     <a class="ed-card" href="2026-11/">
-      <div class="ed-card__portada"><span>Noviembre 2026</span></div>
+      <div class="ed-card__portada"><img src="2026-11/img/ola-de-esperanza.webp" alt="" loading="lazy" decoding="async"><span>Noviembre 2026</span></div>
       <div class="ed-card__body">
         <span class="ed-card__num">Edición N.º 4</span>
         <h2>Noviembre 2026</h2>
@@ -132,7 +131,7 @@
       </div>
     </a>
     <a class="ed-card" href="2026-10/">
-      <div class="ed-card__portada"><span>Octubre 2026</span></div>
+      <div class="ed-card__portada"><img src="2026-10/img/emai-antorcha.webp" alt="" loading="lazy" decoding="async"><span>Octubre 2026</span></div>
       <div class="ed-card__body">
         <span class="ed-card__num">Edición N.º 3</span>
         <h2>Octubre 2026</h2>
@@ -140,7 +139,7 @@
       </div>
     </a>
     <a class="ed-card" href="2026-09/">
-      <div class="ed-card__portada"><span>Septiembre 2026</span></div>
+      <div class="ed-card__portada"><img src="2026-09/img/plan-regulador-zonificacion.webp" alt="" loading="lazy" decoding="async"><span>Septiembre 2026</span></div>
       <div class="ed-card__body">
         <span class="ed-card__num">Edición N.º 2</span>
         <h2>Septiembre 2026</h2>
@@ -188,10 +187,10 @@
       <a href="https://forms.gle/9AAFWWuwYa7f2BU98" target="_blank" rel="noopener">Opiná</a>
     </nav>
   </div>
-  <div class="wrap"><p class="footer__aviso">Para saber cuánta gente nos lee, este sitio usa Google Analytics.</p></div>
+  <div class="wrap"><p class="footer__aviso">Para saber cuánta gente nos lee, este sitio usa Google Analytics. <a href="../privacidad/">Qué datos se guardan</a>.</p></div>
 </footer>
 
 
-<script src="../assets/boletin.js" defer></script>
+<script src="../assets/boletin.js?v=24c41e52" defer></script>
 </body>
 </html>

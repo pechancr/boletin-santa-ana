@@ -4,6 +4,37 @@
    No se agrega CSS en linea en las paginas.
    ============================================================ */
 
+/* ------------------------------------------------------------
+   Tipografias, servidas desde aqui (assets/fuentes/) y no desde Google:
+   asi la direccion de quien lee no llega a un tercero por cada pagina, y
+   la app instalada tiene sus letras tambien sin conexion. Son Anton, Inter
+   y Newsreader (licencia SIL OFL, en assets/fuentes/LICENCIA.txt).
+   ------------------------------------------------------------ */
+@font-face{font-family:'Anton'; font-style:normal; font-weight:400; font-display:swap;
+  src:url(fuentes/anton-latin-ext.woff2) format('woff2');
+  unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Anton'; font-style:normal; font-weight:400; font-display:swap;
+  src:url(fuentes/anton-latin.woff2) format('woff2');
+  unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter'; font-style:normal; font-weight:400 700; font-display:swap;
+  src:url(fuentes/inter-latin-ext.woff2) format('woff2');
+  unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Inter'; font-style:normal; font-weight:400 700; font-display:swap;
+  src:url(fuentes/inter-latin.woff2) format('woff2');
+  unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Newsreader'; font-style:italic; font-weight:400; font-display:swap;
+  src:url(fuentes/newsreader-italica-latin-ext.woff2) format('woff2');
+  unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Newsreader'; font-style:italic; font-weight:400; font-display:swap;
+  src:url(fuentes/newsreader-italica-latin.woff2) format('woff2');
+  unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Newsreader'; font-style:normal; font-weight:400 500; font-display:swap;
+  src:url(fuentes/newsreader-latin-ext.woff2) format('woff2');
+  unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Newsreader'; font-style:normal; font-weight:400 500; font-display:swap;
+  src:url(fuentes/newsreader-latin.woff2) format('woff2');
+  unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
 :root{
   /* Marca: colores muestreados del logo real */
   --brand-red:#FF4B33;
@@ -298,7 +329,9 @@ a{color:inherit}
   display:grid;
   place-items:center;
   text-align:center;
-  padding:5rem 1.25rem 4.5rem;
+  /* Relleno, separacion, logo y lema se encogen con el ALTO de la pantalla:
+     en un portatil de 768 px el boton «Ver los titulares» quedaba cortado. */
+  padding:clamp(2.5rem, 9svh, 5rem) 1.25rem clamp(2rem, 8svh, 4.5rem);
   overflow:hidden;
   background:var(--surface);
   color:var(--text);
@@ -317,11 +350,11 @@ a{color:inherit}
   max-width:900px;
   display:grid;
   justify-items:center;
-  gap:1.4rem;
+  gap:clamp(.7rem, 2.4svh, 1.4rem);
 }
 
 .hero__logo{
-  width:min(78vw, 420px);
+  width:min(78vw, 420px, 42svh);
   height:auto;
   filter:var(--hero-logo-sombra);
 }
@@ -346,8 +379,9 @@ a{color:inherit}
   font-family:var(--font-display);
   font-weight:400;
   /* Dos tercios del tamano original: el logo es el que manda. */
-  font-size:clamp(1.75rem, 5.7vw, 4rem);
-  line-height:.94;
+  font-size:clamp(1.75rem, min(5.7vw, 7.2svh), 4rem);
+  /* Mayusculas con tilde: por debajo de 1.05 la tilde y la coma chocan con la otra linea. */
+  line-height:1.06;
   letter-spacing:.005em;
   text-transform:uppercase;
   margin:0;
@@ -412,7 +446,7 @@ a{color:inherit}
 .encabezado h1{
   font-family:var(--font-display); font-weight:400;
   font-size:clamp(2.4rem, 9vw, 5.25rem);
-  line-height:.92; letter-spacing:.005em;
+  line-height:1.04; letter-spacing:.005em;
   text-transform:uppercase;
   margin:0;
   max-width:16ch;
@@ -436,6 +470,13 @@ a{color:inherit}
   max-width:100%;
 }
 .secciones::-webkit-scrollbar{display:none}
+@media (max-width:700px){
+  .secciones{
+    padding-right:2.75rem;
+    -webkit-mask-image:linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
+    mask-image:linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
+  }
+}
 .secciones a{
   display:inline-flex; align-items:center; gap:.5rem;
   flex:none; scroll-snap-align:start;
@@ -483,7 +524,7 @@ a{color:inherit}
   font-family:var(--font-display); font-weight:400;
   font-size:clamp(1.7rem, 4.5vw, 2.6rem);
   text-transform:uppercase; letter-spacing:.01em;
-  line-height:1; margin:0;
+  line-height:1.06; margin:0;
 }
 .section-head p{
   margin:0; font-size:.85rem; font-weight:500;
@@ -547,7 +588,7 @@ a{color:inherit}
   content:attr(data-rotulo);
   font-family:var(--font-display);
   font-size:clamp(1.3rem, 3.4vw, 2.4rem);
-  line-height:1.02;
+  line-height:1.06;
   letter-spacing:.01em;
   text-transform:uppercase;
   text-align:center;
@@ -595,6 +636,8 @@ a{color:inherit}
   padding-bottom:2px;
 }
 .card:hover .card__title{background-size:100% 3px}
+/* Titulo de mas de 80 caracteres: mas chico, para que la tarjeta no crezca sola. */
+.card--small .card__title--largo, .card--half .card__title--largo{font-size:1.08rem}
 
 .card__summary{
   margin:0;
@@ -633,7 +676,8 @@ a{color:inherit}
   background:linear-gradient(to top, rgba(15,17,21,.94) 8%, rgba(15,17,21,.45) 48%, rgba(15,17,21,.05) 88%);
 }
 .card--feature .card__body{
-  position:relative;
+  /* Por encima del velo (que tiene z-index 2): si no, el velo oscurecia tambien el texto. */
+  position:relative; z-index:3;
   justify-content:flex-end;
   padding:clamp(1.4rem, 3.5vw, 2.4rem);
   color:#fff;
@@ -647,7 +691,9 @@ a{color:inherit}
   -webkit-line-clamp:2;
   max-width:56ch;
 }
-.card--feature .card__meta{color:rgba(255,255,255,.7)}
+/* En la grande todo va junto abajo, sobre la parte oscura del velo: con el margen
+   automatico de las tarjetas chicas, el titulo quedaba arriba, sobre la foto clara. */
+.card--feature .card__meta{color:rgba(255,255,255,.7); margin-top:.2rem}
 .card--feature .card__meta .arrow{color:var(--brand-yellow)}
 
 /* --- Tarjeta mediana vertical --- */
@@ -685,6 +731,115 @@ a{color:inherit}
 .reveal.is-in{opacity:1; transform:none}
 
 /* ============================================================
+   SEGUI CON — la nota siguiente, al terminar de leer
+   Fondo apenas teñido con el color de la seccion de la nota que
+   sigue, y una franja gruesa arriba: se distingue de las tarjetas
+   chicas de abajo sin gritar. El texto queda siempre en tinta.
+   ============================================================ */
+.siguiente{margin-top:clamp(.5rem, 2vw, 1rem); margin-bottom:clamp(2.5rem, 6vw, 4rem)}
+/* La opinion que cierra una nota no queda pegada al pie. */
+main > .wrap:last-child > .feedback{margin-bottom:clamp(2.5rem, 6vw, 4rem)}
+.siguiente__enlace{
+  display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr);
+  overflow:hidden;
+  border-radius:var(--radius);
+  border-top:6px solid var(--sec);
+  background:color-mix(in srgb, var(--sec) 9%, var(--surface));
+  color:var(--text); text-decoration:none;
+  transition:background-color .3s var(--ease);
+}
+.siguiente__enlace--sin-foto{grid-template-columns:1fr}
+.siguiente__enlace:hover{background:color-mix(in srgb, var(--sec) 15%, var(--surface))}
+.siguiente__texto{
+  display:flex; flex-direction:column; justify-content:center; gap:.75rem;
+  padding:clamp(1.5rem, 4vw, 2.75rem);
+}
+.siguiente__rotulo{
+  font-size:.85rem; font-weight:600;
+  color:color-mix(in srgb, var(--sec) 70%, var(--text));
+}
+.siguiente__titulo{
+  margin:0;
+  font-family:var(--font-display); font-weight:400;
+  font-size:clamp(1.6rem, 3.6vw, 2.6rem);
+  line-height:1.06; letter-spacing:.005em;
+  text-transform:uppercase; text-wrap:balance;
+}
+.siguiente__resumen{
+  margin:0; max-width:52ch;
+  font-family:var(--font-read); font-size:1.05rem; line-height:1.6;
+  color:var(--text-muted);
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+}
+.siguiente__meta{
+  display:inline-flex; align-items:center; gap:.5rem;
+  font-size:.85rem; font-weight:600; color:var(--text);
+}
+.siguiente__meta .arrow{width:18px; height:18px; color:var(--sec); transition:transform .3s var(--ease)}
+.siguiente__enlace:hover .siguiente__meta .arrow{transform:translateX(5px)}
+.siguiente__media{position:relative; min-height:100%}
+.siguiente__media img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+/* Una lamina o un afiche se recorta desde arriba: ahi esta el titulo. */
+.siguiente__media--arriba img{object-position:top}
+.siguiente__titulo--largo{font-size:clamp(1.3rem, 2.4vw, 1.8rem)}
+@media (max-width:700px){
+  .siguiente__enlace{grid-template-columns:1fr}
+  .siguiente__media{order:-1; aspect-ratio:16/9; min-height:0}
+}
+
+/* ============================================================
+   GUIAS PARA TENER A MANO — franja de la portada y /guias-practicas/
+   La lamina 1 de cada guia (vertical, 4:5) a la izquierda, y dos
+   acciones claras: verla en la pagina o descargar el PDF.
+   ============================================================ */
+.guias{padding-block:clamp(2.5rem, 6vw, 3.5rem) 0}
+.guias .section-head{border-bottom-color:var(--sec-servicio); align-items:center}
+.guias__todas{
+  display:inline-flex; align-items:center; gap:.4rem;
+  font-weight:600; font-size:.88rem; color:var(--text); text-decoration:none;
+}
+.guias__todas .arrow{width:16px; height:16px; transition:transform .25s var(--ease)}
+.guias__todas:hover{color:var(--sec-servicio)}
+.guias__todas:hover .arrow{transform:translateX(4px)}
+.guias__intro{margin:-.9rem 0 1.25rem; color:var(--text-muted); font-size:.95rem}
+.guias__lista{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 430px), 1fr)); gap:clamp(1rem, 2vw, 1.5rem)}
+.guias__lista--pagina{padding-bottom:clamp(2.5rem, 6vw, 4rem)}
+.guia-card{
+  display:grid; grid-template-columns:clamp(96px, 26%, 150px) 1fr; gap:1.1rem; align-items:start;
+  padding:1rem;
+  border:1px solid var(--border); border-left:4px solid var(--sec);
+  border-radius:var(--radius);
+  background:var(--surface);
+}
+.guia-card__img{width:100%; height:auto; border-radius:10px; box-shadow:var(--shadow-sm)}
+.guia-card__texto{display:flex; flex-direction:column; gap:.45rem; min-width:0}
+.guia-card__meta{font-size:.78rem; font-weight:600; color:color-mix(in srgb, var(--sec) 75%, var(--text))}
+.guia-card__titulo{
+  margin:0; font-family:var(--font-display); font-weight:400;
+  font-size:clamp(1.25rem, 2.4vw, 1.6rem); line-height:1.08; text-transform:uppercase;
+}
+.guia-card__desc{margin:0; font-size:.9rem; line-height:1.5; color:var(--text-muted)}
+.guia-card__acciones{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.35rem}
+.guia-card__acciones a{
+  display:inline-flex; align-items:center; gap:.4rem;
+  padding:.55rem .95rem; border-radius:999px;
+  font-size:.85rem; font-weight:700; text-decoration:none;
+  transition:background-color .25s var(--ease), border-color .25s var(--ease);
+}
+.guia-card__ver{border:1.5px solid var(--sec); color:var(--text)}
+.guia-card__ver:hover{background:color-mix(in srgb, var(--sec) 12%, var(--surface))}
+.guia-card__bajar{background:var(--sec); color:#fff}
+.guia-card__bajar:hover{background:color-mix(in srgb, var(--sec) 82%, #000)}
+.guia-card__bajar svg{width:16px; height:16px}
+.guia-card__acciones a{white-space:nowrap}
+@media (max-width:520px){
+  .guia-card{grid-template-columns:76px 1fr; gap:.85rem; padding:.85rem}
+  .guia-card__acciones a{padding:.5rem .85rem; font-size:.82rem}
+  .guia-card__peso{display:none}   /* el peso no cabe en el boton; la pagina de la guia lo dice */
+}
+.encabezado__bajada{margin:0; max-width:62ch; color:var(--text-muted); font-family:var(--font-read); font-size:1.1rem; line-height:1.65}
+
+/* ============================================================
    BANDA DE FEEDBACK
    ============================================================ */
 .feedback{
@@ -699,7 +854,7 @@ a{color:inherit}
 .feedback h2{
   font-family:var(--font-display); font-weight:400;
   font-size:clamp(1.5rem, 4vw, 2.2rem);
-  text-transform:uppercase; line-height:1.05;
+  text-transform:uppercase; line-height:1.08;
   margin:0; text-wrap:balance;
 }
 .feedback p{
@@ -752,16 +907,26 @@ a{color:inherit}
 }
 .ed-card__portada{
   display:grid; place-items:center;
+  position:relative; overflow:hidden;
   aspect-ratio:16/9;
   padding:1.25rem;
   background:
     radial-gradient(130% 130% at 12% 0%, var(--brand-yellow) 0%, transparent 55%),
     linear-gradient(135deg, var(--brand-red) 0%, var(--brand-red-deep) 100%);
 }
+/* Con foto de portada: la foto oscurecida detras y el mes encima. Sin foto
+   (julio 2026) queda el degradado de marca. */
+.ed-card__portada img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  filter:brightness(.58) saturate(1.05);
+  transition:transform .7s var(--ease);
+}
+.ed-card:hover .ed-card__portada img{transform:scale(1.05)}
+.ed-card__portada span{position:relative}
 .ed-card__portada span{
   font-family:var(--font-display);
   font-size:clamp(1.6rem, 4vw, 2.4rem);
-  line-height:1.05; text-align:center; text-transform:uppercase;
+  line-height:1.08; text-align:center; text-transform:uppercase;
   color:rgba(255,255,255,.95);
   text-shadow:0 6px 30px rgba(0,0,0,.28);
 }
@@ -817,12 +982,15 @@ a{color:inherit}
 .article-head h1{
   font-family:var(--font-display); font-weight:400;
   font-size:clamp(2rem, 6vw, 3.9rem);
-  line-height:.98; letter-spacing:.005em;
+  line-height:1.06; letter-spacing:.005em;
   text-transform:uppercase;
   margin:0;
   max-width:20ch;
   text-wrap:balance;
 }
+/* Un titulo de mas de 80 caracteres (lo marca armazon.py) baja de tamano: en
+   celular el de noviembre 2026 ocupaba ocho lineas y toda la primera pantalla. */
+.article-head h1.titulo--largo{font-size:clamp(1.5rem, 4.4vw, 2.9rem); max-width:30ch}
 .article-dek{
   font-family:var(--font-read);
   font-size:clamp(1.05rem, 2.4vw, 1.28rem);
@@ -842,6 +1010,10 @@ a{color:inherit}
   content:'·'; margin-left:.75rem; color:var(--border);
 }
 .byline strong{color:var(--text); font-weight:600}
+@media (max-width:520px){
+  .byline{gap:.15rem 1rem}
+  .byline span:not(:last-child)::after{content:none}
+}
 
 /* ============================================================
    ARTICULO — imagen principal
@@ -860,6 +1032,8 @@ a{color:inherit}
 }
 .article-hero img{width:100%; height:100%; object-fit:cover}
 .article-hero.media--ph::after{font-size:clamp(2rem, 7vw, 5rem)}
+/* La agenda se consulta: su ilustracion no empuja las fechas fuera de la pantalla. */
+.article-hero--agenda{width:min(100% - 2.5rem, 760px); box-shadow:var(--shadow-sm)}
 
 /* ============================================================
    ARTICULO — cuerpo
@@ -872,6 +1046,12 @@ a{color:inherit}
   padding-bottom:clamp(2rem, 5vw, 3rem);
 }
 .article-body p{margin:0 0 1.5em}
+/* Paginas de texto corrido que no son notas (privacidad): alineadas con el
+   encabezado y sin letra capital. */
+.article-body.legal{width:min(100%, var(--measure))}
+.article-body.legal > p:first-of-type::first-letter{font:inherit; float:none; margin:0; color:inherit}
+.article-body.legal a{color:var(--brand-red-deep); text-underline-offset:3px}
+:root[data-theme="dark"] .article-body.legal a{color:var(--brand-yellow)}
 
 .article-body > p:first-of-type::first-letter{
   font-family:var(--font-display);
@@ -1070,7 +1250,7 @@ a{color:inherit}
 .centrado h1{
   font-family:var(--font-display); font-weight:400;
   font-size:clamp(1.8rem, 6vw, 3rem);
-  text-transform:uppercase; line-height:1.02;
+  text-transform:uppercase; line-height:1.06;
   margin:0; text-wrap:balance;
 }
 .centrado p{margin:0; max-width:44ch; color:var(--text-muted)}
@@ -1354,7 +1534,7 @@ a{color:inherit}
 }
 
 /* ============================================================
-   AGENDA EN LA PORTADA — cinco dias con hoy al centro
+   AGENDA EN LA PORTADA — hoy y los cuatro dias que siguen
    La arma boletin.js con la fecha de quien lee. En celular no va:
    ahi queda solo el boton Agenda de la barra.
    ============================================================ */
@@ -1387,7 +1567,6 @@ a{color:inherit}
   border:2px solid var(--sec);
   box-shadow:0 10px 30px -14px color-mix(in srgb, var(--sec) 60%, transparent);
 }
-.semana__dia.ya-paso{opacity:.55}
 .semana__fecha{
   display:flex; align-items:baseline; gap:.4rem;
   font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
@@ -1767,7 +1946,7 @@ a{color:inherit}
 .footer__redes{background:var(--brand-red-deep); color:#fff; margin:-2.75rem 0 2.25rem; padding:1.9rem 0}
 .footer__redes-inner{display:flex; align-items:center; justify-content:space-between; gap:1.3rem 2rem; flex-wrap:wrap}
 .footer__redes-texto{display:flex; flex-direction:column; gap:.3rem; max-width:34rem}
-.footer__redes-texto strong{font-family:var(--font-ui); font-size:clamp(1.3rem, 3.4vw, 1.75rem); font-weight:800; line-height:1.15; color:#fff}
+.footer__redes-texto strong{font-family:var(--font-ui); font-size:clamp(1.3rem, 3.4vw, 1.75rem); font-weight:700; line-height:1.15; color:#fff}
 .footer__redes-texto span{font-size:.95rem; color:rgba(255,255,255,.92)}
 .footer__iconos{display:flex; flex-wrap:nowrap; gap:.9rem}
 .footer__iconos a{display:grid; place-items:center; width:3.2rem; height:3.2rem; border-radius:50%; background:#fff; color:var(--brand-red-deep); box-shadow:0 4px 12px rgba(0,0,0,.18); transition:transform .2s var(--ease), background .2s var(--ease), color .2s var(--ease)}

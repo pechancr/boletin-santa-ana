@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>¡Diay! Santa Ana</title>
+    <link>https://diaycostarica.com/</link>
+    <atom:link href="https://diaycostarica.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Boletín informativo independiente de Santa Ana, Costa Rica. Lo que pasa aquí, contado por los de aquí.</description>
+    <language>es-cr</language>
+    <lastBuildDate>Fri, 13 Nov 2026 12:00:00 -0600</lastBuildDate>
+    <item>
+      <title>Una ola de esperanza que recorre el mundo</title>
+      <link>https://diaycostarica.com/ediciones/2026-11/portada.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-11/portada.html</guid>
+      <pubDate>Fri, 13 Nov 2026 12:00:00 -0600</pubDate>
+      <category>Portada</category>
+      <description>En las urnas y en la calle, aquí y en otros países, la gente reclama una vida mejor. Esta edición está dedicada a quienes salieron a defenderla.</description>
+    </item>
+    <item>
+      <title>Lo que dejó un presupuesto improbado</title>
+      <link>https://diaycostarica.com/ediciones/2026-11/desde-el-concejo.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-11/desde-el-concejo.html</guid>
+      <pubDate>Fri, 13 Nov 2026 12:00:00 -0600</pubDate>
+      <category>Desde el Concejo</category>
+      <description>La Contraloría improbó el Presupuesto Extraordinario 02-2026 y el Concejo aprobó una modificación de ₡1.384.650.709,47 que, en parte, cubre esos compromisos. El reglamento para separar la basura salió cinco a dos.</description>
+    </item>
+    <item>
+      <title>El gobierno archivó el acuerdo transpacífico por cálculo político de cara a las elecciones municipales del 2028. ¿Qué sigue para el sector agrícola de Santa Ana?</title>
+      <link>https://diaycostarica.com/ediciones/2026-11/entrevista-del-mes.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-11/entrevista-del-mes.html</guid>
+      <pubDate>Fri, 13 Nov 2026 12:00:00 -0600</pubDate>
+      <category>Entrevista del mes</category>
+      <description>Conversamos con el director ejecutivo del Centro Agrícola Cantonal de Santa Ana sobre lo que viene para quienes trabajan la tierra.</description>
+    </item>
+    <item>
+      <title>22 de noviembre: Día de la Maestra y el Maestro Costarricense</title>
+      <link>https://diaycostarica.com/ediciones/2026-11/sabias-que.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-11/sabias-que.html</guid>
+      <pubDate>Fri, 13 Nov 2026 12:00:00 -0600</pubDate>
+      <category>¿Sabías que…?</category>
+      <description>Efeméride. Celebrar a quienes enseñan también es hablar de sus condiciones de trabajo y de lo que se invierte en la educación pública.</description>
+    </item>
+    <item>
+      <title>25N: La violencia contra las mujeres también es una realidad en Santa Ana</title>
+      <link>https://diaycostarica.com/ediciones/2026-11/opinion.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-11/opinion.html</guid>
+      <pubDate>Fri, 13 Nov 2026 12:00:00 -0600</pubDate>
+      <category>Opinión</category>
+      <description>Santa Ana registra un índice medio de violencia contra las mujeres. La prevención también es una responsabilidad local.</description>
+    </item>
+    <item>
+      <title>Si salís a manifestarte: tus derechos y qué hacer</title>
+      <link>https://diaycostarica.com/ediciones/2026-11/servicio-comunal.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-11/servicio-comunal.html</guid>
+      <pubDate>Fri, 13 Nov 2026 12:00:00 -0600</pubDate>
+      <category>Servicio comunal</category>
+      <description>Una tarjeta de dos caras, como las instrucciones de seguridad de un avión, para protestar en paz sabiendo qué hacer y qué derechos tenés.</description>
+    </item>
+    <item>
+      <title>Agenda de noviembre y diciembre</title>
+      <link>https://diaycostarica.com/ediciones/2026-11/agenda.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-11/agenda.html</guid>
+      <pubDate>Fri, 13 Nov 2026 12:00:00 -0600</pubDate>
+      <category>Agenda</category>
+      <description>Los Juegos Comunales, una noche de Diwali, juegos tradicionales para personas adultas mayores y la Navidad en el cantón, del 11 de noviembre a diciembre.</description>
+    </item>
+    <item>
+      <title>Crear también es ejercer la libertad</title>
+      <link>https://diaycostarica.com/ediciones/2026-10/portada.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-10/portada.html</guid>
+      <pubDate>Sat, 17 Oct 2026 12:00:00 -0600</pubDate>
+      <category>Portada</category>
+      <description>En la recepción de la antorcha, la EMAI de Santa Ana reflexionó sobre lo que significa ser libres hoy y sobre el papel del arte en el país que queremos construir.</description>
+    </item>
+    <item>
+      <title>Un presupuesto de ₡21.436.464.205 y la basura rumbo a Limón</title>
+      <link>https://diaycostarica.com/ediciones/2026-10/desde-el-concejo.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-10/desde-el-concejo.html</guid>
+      <pubDate>Sat, 17 Oct 2026 12:00:00 -0600</pubDate>
+      <category>Desde el Concejo</category>
+      <description>El Concejo aprobó por unanimidad el presupuesto de 2027, tras varios dictámenes divididos, y adjudicó el relleno sanitario a una empresa que propone llevar la basura a Limón.</description>
+    </item>
+    <item>
+      <title>Acompañar para aprender</title>
+      <link>https://diaycostarica.com/ediciones/2026-10/desde-los-barrios.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-10/desde-los-barrios.html</guid>
+      <pubDate>Sat, 17 Oct 2026 12:00:00 -0600</pubDate>
+      <category>Desde los barrios</category>
+      <description>La Asociación de Desarrollo Integral de Piedades apoyará académicamente a estudiantes de primer grado.</description>
+    </item>
+    <item>
+      <title>Más que cemento: el valor de los espacios verdes en nuestras comunidades</title>
+      <link>https://diaycostarica.com/ediciones/2026-10/desde-los-barrios-espacios-verdes.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-10/desde-los-barrios-espacios-verdes.html</guid>
+      <pubDate>Sat, 17 Oct 2026 12:00:00 -0600</pubDate>
+      <category>Desde los barrios</category>
+      <description>¿Qué tipo de ciudad queremos construir?</description>
+    </item>
+    <item>
+      <title>12 de octubre: Día de las Culturas</title>
+      <link>https://diaycostarica.com/ediciones/2026-10/sabias-que.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-10/sabias-que.html</guid>
+      <pubDate>Sat, 17 Oct 2026 12:00:00 -0600</pubDate>
+      <category>¿Sabías que…?</category>
+      <description>Efeméride. La diversidad cultural es parte de nuestra identidad, pero reconocerla también implica asumir responsabilidades.</description>
+    </item>
+    <item>
+      <title>Recuperemos el paisaje: contra la contaminación visual en Santa Ana</title>
+      <link>https://diaycostarica.com/ediciones/2026-10/opinion.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-10/opinion.html</guid>
+      <pubDate>Sat, 17 Oct 2026 12:00:00 -0600</pubDate>
+      <category>Opinión</category>
+      <description>Rótulos cada vez más grandes y pantallas digitales tapan la montaña y el cielo del cantón. El nuevo Plan Regulador puede ponerles límite.</description>
+    </item>
+    <item>
+      <title>Contraloría imprueba presupuesto extraordinario de ₡1.400 millones de la Municipalidad de Santa Ana</title>
+      <link>https://diaycostarica.com/ediciones/2026-10/opinion-contraloria.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-10/opinion-contraloria.html</guid>
+      <pubDate>Sat, 17 Oct 2026 12:00:00 -0600</pubDate>
+      <category>Opinión</category>
+      <description>Un requisito legal pendiente impidió aprobar la incorporación de recursos municipales; ahora será importante conocer las medidas que adoptará el gobierno local.</description>
+    </item>
+    <item>
+      <title>Cómo navegar entre la información hecha por IA</title>
+      <link>https://diaycostarica.com/ediciones/2026-10/servicio-comunal.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-10/servicio-comunal.html</guid>
+      <pubDate>Sat, 17 Oct 2026 12:00:00 -0600</pubDate>
+      <category>Servicio comunal</category>
+      <description>Una tarjeta de dos caras, como las instrucciones de seguridad de un avión, para no caer en fotos, audios y textos fabricados con inteligencia artificial.</description>
+    </item>
+    <item>
+      <title>Agenda de octubre y noviembre</title>
+      <link>https://diaycostarica.com/ediciones/2026-10/agenda.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-10/agenda.html</guid>
+      <pubDate>Sat, 17 Oct 2026 12:00:00 -0600</pubDate>
+      <category>Agenda</category>
+      <description>Música barroca, teatro y ópera con la EMAI, la Lindora Run y los Juegos Comunales, del 14 de octubre al 15 de noviembre.</description>
+    </item>
+    <item>
+      <title>El nuevo Plan Regulador: preciso en los metros cuadrados, mudo en la visión</title>
+      <link>https://diaycostarica.com/ediciones/2026-09/portada.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-09/portada.html</guid>
+      <pubDate>Mon, 14 Sep 2026 12:00:00 -0600</pubDate>
+      <category>Portada</category>
+      <description>Tras 35 años bajo el plan de 1991, Santa Ana está por adoptar un nuevo texto: 553 páginas, siete reglamentos, una precisión inédita para el cantón.</description>
+    </item>
+    <item>
+      <title>Tres votos divididos y el Plan Regulador a la vista</title>
+      <link>https://diaycostarica.com/ediciones/2026-09/desde-el-concejo.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-09/desde-el-concejo.html</guid>
+      <pubDate>Mon, 14 Sep 2026 12:00:00 -0600</pubDate>
+      <category>Desde el Concejo</category>
+      <description>Entre el 30 de junio y el 11 de agosto el Concejo Municipal tomó más de cien acuerdos. Tres no salieron por unanimidad, y el alcalde espera enviar el nuevo Plan Regulador «antes de finalizar agosto».</description>
+    </item>
+    <item>
+      <title>En Salitral el agua no alcanza: la comunidad enfrenta una de las peores sequías en años</title>
+      <link>https://diaycostarica.com/ediciones/2026-09/desde-los-barrios.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-09/desde-los-barrios.html</guid>
+      <pubDate>Mon, 14 Sep 2026 12:00:00 -0600</pubDate>
+      <category>Desde los barrios</category>
+      <description>La fuente que abastece al distrito ha reducido su caudal por la sequía; el AyA y el Comité Rescate del Agua de Salitral mantienen coordinación permanente, mientras el Instituto Meteorológico Nacional advierte que lo peor de El Niño aún está por venir.</description>
+    </item>
+    <item>
+      <title>¿Sabía que puede denunciar ante su municipalidad desde su teléfono?</title>
+      <link>https://diaycostarica.com/ediciones/2026-09/entrevista-del-mes.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-09/entrevista-del-mes.html</guid>
+      <pubDate>Mon, 14 Sep 2026 12:00:00 -0600</pubDate>
+      <category>Entrevista del mes</category>
+      <description>Santa Ana tiene una herramienta para que sus vecinos conozcan y exijan más. ¿Ya la conoce?</description>
+    </item>
+    <item>
+      <title>Cuando la prevención se pone en pausa</title>
+      <link>https://diaycostarica.com/ediciones/2026-09/opinion.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-09/opinion.html</guid>
+      <pubDate>Mon, 14 Sep 2026 12:00:00 -0600</pubDate>
+      <category>Opinión</category>
+      <description>¿Qué pasa cuando la oficina encargada de prevenir la violencia queda en pausa?</description>
+    </item>
+    <item>
+      <title>El crimen organizado no llega solo</title>
+      <link>https://diaycostarica.com/ediciones/2026-09/opinion-crimen-organizado.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-09/opinion-crimen-organizado.html</guid>
+      <pubDate>Mon, 14 Sep 2026 12:00:00 -0600</pubDate>
+      <category>Opinión</category>
+      <description>Cada año, toneladas de oro costarricense salen por el aeropuerto con todos los papeles en regla, aunque la minería a gran escala está prohibida desde 2010.</description>
+    </item>
+    <item>
+      <title>Agenda de setiembre y octubre</title>
+      <link>https://diaycostarica.com/ediciones/2026-09/agenda.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-09/agenda.html</guid>
+      <pubDate>Mon, 14 Sep 2026 12:00:00 -0600</pubDate>
+      <category>Agenda</category>
+      <description>Talleres, ferias y actividades del cantón entre el 1 de setiembre y el 15 de octubre.</description>
+    </item>
+    <item>
+      <title>15 de setiembre: una fecha para hablar de libertad</title>
+      <link>https://diaycostarica.com/ediciones/2026-09/sabias-que.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-09/sabias-que.html</guid>
+      <pubDate>Mon, 14 Sep 2026 12:00:00 -0600</pubDate>
+      <category>¿Sabías que…?</category>
+      <description>Efeméride. Costa Rica celebra su Independencia el mismo día en que se conmemora el Día Internacional de la Democracia.</description>
+    </item>
+    <item>
+      <title>Denuncian descarga de aguas negras en el Parque Lorne Ross</title>
+      <link>https://diaycostarica.com/ediciones/2026-07/portada.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-07/portada.html</guid>
+      <pubDate>Mon, 20 Jul 2026 12:00:00 -0600</pubDate>
+      <category>Portada</category>
+      <description>Vecinos de Hacienda del Sol reportaron camiones cisterna vaciando aguas negras en la zona protectora. La denuncia llegó al Ministerio de Salud y al SINAC.</description>
+    </item>
+    <item>
+      <title>Bajan tasas municipales y se aprueban ₡206 millones</title>
+      <link>https://diaycostarica.com/ediciones/2026-07/desde-el-concejo.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-07/desde-el-concejo.html</guid>
+      <pubDate>Mon, 20 Jul 2026 12:00:00 -0600</pubDate>
+      <category>Desde el Concejo</category>
+      <description>Consolidado de acuerdos y decisiones del Concejo Municipal de Santa Ana en julio: reforma presupuestaria, rebajas tributarias para 2027 e inversión en infraestructura comunal, seguridad y mitigación de inundaciones.</description>
+    </item>
+    <item>
+      <title>La familia Acuña sigue reconstruyendo su hogar</title>
+      <link>https://diaycostarica.com/ediciones/2026-07/desde-los-barrios.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-07/desde-los-barrios.html</guid>
+      <pubDate>Mon, 20 Jul 2026 12:00:00 -0600</pubDate>
+      <category>Desde los barrios</category>
+      <description>Casi tres meses después del incendio que destruyó su vivienda, Yesenia Acuña y sus cuatro hijos siguen viviendo en el terreno donde estaba su casa, sin agua y con electricidad provisional.</description>
+    </item>
+    <item>
+      <title>«El primer deber del Estado no es enseñarnos a huir»</title>
+      <link>https://diaycostarica.com/ediciones/2026-07/entrevista-del-mes.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-07/entrevista-del-mes.html</guid>
+      <pubDate>Mon, 20 Jul 2026 12:00:00 -0600</pubDate>
+      <category>Entrevista del mes</category>
+      <description>Tras la explosión del 7 de marzo en la planta de gas licuado de Blue Flame en Pozos, conversamos con Yancy Ureña, presidenta de la Asociación de Vecinos de Bosques de Santa Ana, ASOBOSQUES.</description>
+    </item>
+    <item>
+      <title>El ICE, la luz más barata de la región… y el proyecto que lo quiere cambiar</title>
+      <link>https://diaycostarica.com/ediciones/2026-07/opinion.html?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">https://diaycostarica.com/ediciones/2026-07/opinion.html</guid>
+      <pubDate>Mon, 20 Jul 2026 12:00:00 -0600</pubDate>
+      <category>Opinión</category>
+      <description>El expediente 23.414 ya se aprobó en primer debate. Decide algo simple: quién produce la electricidad que usamos y cuánto nos va a costar.</description>
+    </item>
+  </channel>
+</rss>

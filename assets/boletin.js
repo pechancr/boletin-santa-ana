@@ -195,10 +195,12 @@
     }
   }
 
-  /* --- Agenda en la portada: cinco dias con hoy al centro ---------
+  /* --- Agenda en la portada: hoy y los cuatro dias que siguen -----
      Los eventos vienen como datos en la pagina; los dias se cuentan
      desde hoy, asi la franja sigue al dia sin volver a publicar. Si
-     en esos cinco dias no hay nada, la franja se queda escondida.   */
+     en esos cinco dias no hay nada, la franja se queda escondida.
+     Antes iba con hoy al centro: dos de las cinco columnas eran dias
+     que ya habian pasado (noviembre 2026).                          */
   var semana = document.getElementById('semana');
 
   if (semana) {
@@ -214,7 +216,7 @@
     var base = new Date();
     var total = 0;
 
-    for (var i = -2; i <= 2; i++) {
+    for (var i = 0; i <= 4; i++) {
       var dia = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
       var delDia = datos.filter(function (ev) {
         return ev.fecha <= iso(dia) && iso(dia) <= (ev.hasta || ev.fecha);
@@ -222,7 +224,7 @@
       total += delDia.length;
 
       var li = document.createElement('li');
-      li.className = 'semana__dia' + (i === 0 ? ' es-hoy' : '') + (i < 0 ? ' ya-paso' : '');
+      li.className = 'semana__dia' + (i === 0 ? ' es-hoy' : '');
       if (i === 0) li.setAttribute('aria-current', 'date');
 
       var fecha = document.createElement('div');

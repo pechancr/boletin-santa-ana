@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="Ilustración de un ojo rodeado de gráficos de datos, junto a un teléfono y una fila de figuras de personas.">
 <meta property="og:locale" content="es_CR">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "¿Sabía que puede denunciar ante su municipalidad desde su teléfono?", "description": "Santa Ana tiene una herramienta para que sus vecinos conozcan y exijan más. ¿Ya la conoce?", "articleSection": "Entrevista del mes", "inLanguage": "es-CR", "datePublished": "2026-09", "mainEntityOfPage": "https://diaycostarica.com/ediciones/2026-09/entrevista-del-mes.html", "author": {"@type": "Organization", "name": "Redacción ¡Diay!", "url": "https://diaycostarica.com"}, "publisher": {"@type": "Organization", "name": "¡Diay! Santa Ana", "url": "https://diaycostarica.com", "logo": {"@type": "ImageObject", "url": "https://diaycostarica.com/assets/logo.png"}}, "image": ["https://diaycostarica.com/ediciones/2026-09/img/observatorio-comunal.webp"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "¿Sabía que puede denunciar ante su municipalidad desde su teléfono?", "description": "Santa Ana tiene una herramienta para que sus vecinos conozcan y exijan más. ¿Ya la conoce?", "articleSection": "Entrevista del mes", "inLanguage": "es-CR", "datePublished": "2026-09-14", "mainEntityOfPage": "https://diaycostarica.com/ediciones/2026-09/entrevista-del-mes.html", "author": {"@type": "Organization", "name": "Redacción ¡Diay!", "url": "https://diaycostarica.com"}, "publisher": {"@type": "Organization", "name": "¡Diay! Santa Ana", "url": "https://diaycostarica.com", "logo": {"@type": "ImageObject", "url": "https://diaycostarica.com/assets/logo.png"}}, "image": ["https://diaycostarica.com/ediciones/2026-09/img/observatorio-comunal.webp"]}</script>
 
 <script>
   /* Se aplica el tema antes de pintar, para que no haya parpadeo al cargar. */
@@ -86,10 +86,10 @@
   }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
-<link rel="stylesheet" href="../../assets/boletin.css?v=388b9a49">
+<link rel="preload" href="../../assets/fuentes/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/boletin.css?v=6715248f">
+<link rel="alternate" type="application/rss+xml" title="¡Diay! Santa Ana" href="https://diaycostarica.com/feed.xml">
 </head>
 <body>
 
@@ -188,21 +188,24 @@
 
   </article>
 
-  <div class="wrap">
-    <section class="feedback">
-      <h2>¿Te sirvió esta nota?</h2>
-      <p>Contanos qué te pareció o mandanos un dato para la próxima edición. Lo leemos todo.</p>
-      <a class="boton" href="https://forms.gle/9AAFWWuwYa7f2BU98" target="_blank" rel="noopener">
-        Dejanos tu opinión
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-      </a>
-    </section>
-  </div>
+  <nav class="siguiente wrap" aria-label="Nota siguiente">
+    <a class="siguiente__enlace" data-seccion="opinion" href="opinion.html">
+      <div class="siguiente__texto">
+        <span class="siguiente__rotulo">Seguí con · Opinión</span>
+        <h2 class="siguiente__titulo">Cuando la prevención se pone en pausa</h2>
+        <p class="siguiente__resumen">Meses sin una persona responsable del Departamento de Promoción de Género, y sin respuestas claras sobre qué pasó con sus programas.</p>
+        <span class="siguiente__meta">2 min de lectura <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </div>
+      <div class="siguiente__media">
+        <img src="img/prevencion-pausa.webp" alt="" loading="lazy" decoding="async">
+      </div>
+    </a>
+  </nav>
 
   <section class="related related--seccion" data-seccion="entrevista-del-mes">
     <div class="wrap">
       <div class="related__head">
-        <h2>Más de Entrevista del mes</h2>
+        <h2>Antes en Entrevista del mes</h2>
         <a class="related__todo" href="../../secciones/entrevista-del-mes/">Ver todo <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
       </div>
       <div class="related__grid">
@@ -219,28 +222,16 @@
       </div>
     </div>
   </section>
-  <section class="related">
-    <div class="wrap">
-      <h2>Seguí leyendo</h2>
-      <div class="related__grid">
-        <a class="rel-card" data-seccion="portada" href="portada.html">
-          <span class="chip">Portada</span>
-          <h3>El nuevo Plan Regulador</h3>
-          <span>2 min de lectura</span>
-        </a>
-        <a class="rel-card" data-seccion="desde-el-concejo" href="desde-el-concejo.html">
-          <span class="chip">Desde el Concejo</span>
-          <h3>Tres votos divididos en el Concejo</h3>
-          <span>3 min de lectura</span>
-        </a>
-        <a class="rel-card" data-seccion="desde-los-barrios" href="desde-los-barrios.html">
-          <span class="chip">Desde los barrios</span>
-          <h3>En Salitral el agua no alcanza</h3>
-          <span>2 min de lectura</span>
-        </a>
-      </div>
-    </div>
-  </section>
+  <div class="wrap">
+    <section class="feedback">
+      <h2>¿Te sirvió esta nota?</h2>
+      <p>Contanos qué te pareció o mandanos un dato para la próxima edición. Lo leemos todo.</p>
+      <a class="boton" href="https://forms.gle/9AAFWWuwYa7f2BU98" target="_blank" rel="noopener">
+        Dejanos tu opinión
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </section>
+  </div>
 </main>
 
 <footer class="footer">
@@ -270,13 +261,14 @@
     <nav class="footer__enlaces" aria-label="Enlaces del pie">
       <a href="./">Portada de la edición</a>
       <a href="../">Ediciones anteriores</a>
+      <a href="../../guias-practicas/">Guías</a>
       <a href="https://forms.gle/9AAFWWuwYa7f2BU98" target="_blank" rel="noopener">Opiná</a>
     </nav>
   </div>
-  <div class="wrap"><p class="footer__aviso">Para saber cuánta gente nos lee, este sitio usa Google Analytics.</p></div>
+  <div class="wrap"><p class="footer__aviso">Para saber cuánta gente nos lee, este sitio usa Google Analytics. <a href="../../privacidad/">Qué datos se guardan</a>.</p></div>
 </footer>
 
 
-<script src="../../assets/boletin.js" defer></script>
+<script src="../../assets/boletin.js?v=24c41e52" defer></script>
 </body>
 </html>
