@@ -2067,10 +2067,13 @@ main > .wrap:last-child > .feedback{margin-bottom:clamp(2.5rem, 6vw, 4rem)}
   border-top:.5rem solid var(--calif, var(--border));
   border-radius:var(--radius); box-shadow:var(--shadow-sm);
 }
-.verif__resultado[data-calif="si"]{--calif:var(--sec-entrevista)}
-.verif__resultado[data-calif="no"]{--calif:var(--brand-red)}
-.verif__resultado[data-calif="ojo"]{--calif:var(--brand-yellow)}
-.verif__resultado[data-calif="duda"]{--calif:var(--sec-opinion)}
+/* El color de cada calificacion sirve a la franja, al sello y a la tarjeta de la afirmacion. */
+.verif [data-calif="si"]{--calif:var(--sec-entrevista); --calif-texto:#fff}
+.verif [data-calif="no"]{--calif:#D92D20; --calif-texto:#fff}
+.verif [data-calif="ojo"]{--calif:var(--brand-yellow); --calif-texto:var(--ink)}
+.verif [data-calif="duda"]{--calif:var(--sec-opinion); --calif-texto:#fff}
+.verif [data-calif="sin"]{--calif:var(--text-muted); --calif-texto:#fff}
+.verif [data-calif="espera"]{--calif:var(--brand-yellow); --calif-texto:var(--ink)}
 .verif__texto{
   margin:0; white-space:pre-wrap; overflow-wrap:anywhere;
   font-family:var(--font-read); font-size:1.1rem; line-height:1.65;
@@ -2157,3 +2160,78 @@ main > .wrap:last-child > .feedback{margin-bottom:clamp(2.5rem, 6vw, 4rem)}
 }
 .verif-franja__pedir:hover{color:var(--brand-yellow)}
 :root[data-theme="dark"] .verif-franja__pedir:hover{color:var(--brand-yellow)}
+
+/* ---- El resultado: titulo, una tarjeta por afirmacion, fuentes y respaldo ---- */
+.verif__titulo{
+  margin:0 0 1rem; font-family:var(--font-display); font-weight:400; text-transform:uppercase;
+  font-size:clamp(1.35rem, 4.5vw, 1.7rem); line-height:1.1;
+}
+.verif__resultado .verif__texto + .verif__texto{margin-top:.9rem}
+.verif__af{
+  display:grid; gap:.55rem; justify-items:start; margin:0 0 1rem;
+  padding:1rem 1.1rem 1.1rem;
+  background:var(--surface-2); border:1px solid var(--border);
+  border-left:.4rem solid var(--calif, var(--border)); border-radius:12px;
+}
+.verif__af-titulo{
+  margin:0; font-family:var(--font-ui); font-size:1.05rem; font-weight:700; line-height:1.35;
+  overflow-wrap:anywhere;
+}
+.verif__af .verif__texto{font-size:1.02rem; line-height:1.6}
+.verif__sello{
+  display:inline-block; padding:.2rem .7rem; border-radius:999px;
+  background:var(--calif, var(--text-muted)); color:var(--calif-texto, #fff);
+  font-size:.74rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap;
+}
+.verif__sello--chico{padding:.12rem .55rem; font-size:.68rem}
+.verif__fuentes{display:flex; flex-wrap:wrap; gap:.45rem; margin:.15rem 0 0; padding:0; list-style:none}
+.verif__fuentes a{
+  display:inline-flex; align-items:center; gap:.3rem;
+  padding:.3rem .75rem; border:1.5px solid var(--border); border-radius:999px;
+  background:var(--surface); color:var(--text);
+  font-size:.82rem; font-weight:600; text-decoration:none;
+}
+.verif__fuentes a::after{content:"\2197"; font-size:.85em; color:var(--text-muted)}
+.verif__fuentes a:hover{border-color:var(--brand-red); color:var(--brand-red-deep)}
+
+.verif__respaldo{
+  display:grid; grid-template-columns:1fr auto; align-items:center; gap:.35rem 1rem;
+  margin:.25rem 0 1rem; font-size:.9rem;
+}
+.verif__respaldo-rotulo{font-weight:700; grid-column:1 / -1}
+.verif__respaldo progress{
+  width:100%; height:.7rem; border:0; border-radius:999px; overflow:hidden;
+  appearance:none; -webkit-appearance:none; background:var(--surface-3); color:var(--sec-entrevista);
+}
+.verif__respaldo progress::-webkit-progress-bar{background:var(--surface-3); border-radius:999px}
+.verif__respaldo progress::-webkit-progress-value{background:var(--sec-entrevista); border-radius:999px}
+.verif__respaldo progress::-moz-progress-bar{background:var(--sec-entrevista); border-radius:999px}
+.verif__respaldo[data-nivel="medio"] progress{color:var(--sec-barrios)}
+.verif__respaldo[data-nivel="medio"] progress::-webkit-progress-value{background:var(--sec-barrios)}
+.verif__respaldo[data-nivel="medio"] progress::-moz-progress-bar{background:var(--sec-barrios)}
+.verif__respaldo[data-nivel="bajo"] progress{color:#D92D20}
+.verif__respaldo[data-nivel="bajo"] progress::-webkit-progress-value{background:#D92D20}
+.verif__respaldo[data-nivel="bajo"] progress::-moz-progress-bar{background:#D92D20}
+
+/* en revision: lleva su propio aviso, no un parrafo mas */
+.verif__resultado[data-calif="espera"]{background:color-mix(in srgb, var(--brand-yellow) 14%, var(--surface))}
+
+/* en la lista de consultas */
+.verif__item .verif__sello--chico{align-self:center}
+.verif__item .verif__resultado{box-shadow:none}
+
+/* ---- El selector de imagen: boton propio en vez del nativo del navegador ---- */
+.verif__rotulo{font-weight:700; font-size:.9rem}
+.verif__archivo{display:flex; flex-wrap:wrap; align-items:center; gap:.6rem .9rem; position:relative}
+.verif__archivo-input{position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; pointer-events:none}
+.verif__archivo-boton{padding:.65rem 1.2rem; font-size:.9rem; cursor:pointer}
+.verif__archivo-input:focus-visible + .verif__archivo-boton{
+  outline:3px solid color-mix(in srgb, var(--brand-red) 55%, transparent); outline-offset:2px;
+}
+.verif__archivo-nombre{font-size:.85rem; color:var(--text-muted); overflow-wrap:anywhere; min-width:0}
+.verif__archivo-quitar{
+  padding:0; border:0; background:none; cursor:pointer;
+  color:var(--brand-red-deep); font:inherit; font-size:.85rem; font-weight:700;
+  text-decoration:underline; text-underline-offset:3px;
+}
+:root:not([data-theme="dark"]) .verif__af{background:var(--surface); border-color:#CBCBD6; border-left-color:var(--calif, #CBCBD6)}

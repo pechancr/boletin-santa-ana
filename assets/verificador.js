@@ -118,10 +118,125 @@
     if (ultimo < texto.length) cont.appendChild(document.createTextNode(texto.slice(ultimo)));
   }
 
-  function calificacion(texto) {
-    var m = /✅|❌|⚠|❓/.exec(texto || '');
-    if (!m) return '';
-    return { '✅': 'si', '❌': 'no', '⚠': 'ojo', '❓': 'duda' }[m[0]];
+  /* El resultado trae, en texto plano: un título («Verificación»), una o más afirmaciones
+     (una línea con su calificación ✅ ❌ ⚠️ ❓, su explicación y sus fuentes, una por línea),
+     «Respaldo de la evidencia: NN %» y, a veces, solo párrafos (una opinión). Se parte en
+     piezas y cada una se pinta aparte; lo que no se reconoce queda como párrafo, sin perderse. */
+  var SIMBOLO = { '✅': 'si', '❌': 'no', '⚠': 'ojo', '❓': 'duda' };
+  var SELLO = { si: '✓ Cierto', no: '✕ Falso', ojo: '! Con reservas', duda: '? Sin comprobar' };
+  var GRAVEDAD = { no: 4, ojo: 3, duda: 2, si: 1 };
+  var RE_CALIF = /^\s*\*?\s*(✅|❌|⚠|❓)️?\s*/;
+  var RE_RESPALDO = /respaldo de la evidencia\D{0,5}(\d{1,3})\s*%/i;
+  var RE_TITULO = /^\s*\*?\s*verificaci[oó]n\s*\*?\s*$/i;
+  var RE_SOLO_URL = /^https?:\/\/\S+$/;
+
+  function parsear(texto) {
+    var items = [], af = null, parrafo = [];
+    function cerrarParrafo() {
+      if (parrafo.length) { items.push({ tipo: 'parrafo', texto: parrafo.join('\n') }); parrafo = []; }
+    }
+    String(texto || '').split('\n').forEach(function (linea) {
+      var t = linea.trim(), m;
+      if (!t) { af = null; cerrarParrafo(); return; }
+      if ((m = RE_RESPALDO.exec(t))) {
+        af = null; cerrarParrafo();
+        items.push({ tipo: 'respaldo', valor: Math.min(100, parseInt(m[1], 10)) });
+        return;
+      }
+      if ((m = RE_CALIF.exec(t))) {
+        cerrarParrafo();
+        af = { tipo: 'afirmacion', calif: SIMBOLO[m[1]], titulo: t.slice(m[0].length), texto: [], fuentes: [] };
+        items.push(af);
+        return;
+      }
+      if (af) {
+        if (RE_SOLO_URL.test(t)) af.fuentes.push(t); else af.texto.push(t);
+        return;
+      }
+      if (!items.length && !parrafo.length && RE_TITULO.test(t)) {
+        items.push({ tipo: 'titulo', texto: t.replace(/\*/g, '').trim() });
+        return;
+      }
+      parrafo.push(t);
+    });
+    cerrarParrafo();
+    return items;
+  }
+
+  /* La peor calificación manda en la franja de arriba: con un ✅ y un ❌ no puede salir verde. */
+  function peorDe(items) {
+    var peor = 'sin';
+    items.forEach(function (i) {
+      if (i.tipo === 'afirmacion' && (peor === 'sin' || GRAVEDAD[i.calif] > GRAVEDAD[peor])) peor = i.calif;
+    });
+    return peor;
+  }
+
+  function titularDe(items) {
+    for (var k = 0; k < items.length; k++) {
+      if (items[k].tipo === 'afirmacion') return items[k].titulo.replace(/\*/g, '');
+      if (items[k].tipo === 'parrafo') return items[k].texto.split('\n')[0];
+    }
+    return '';
+  }
+
+  function enlaceFuente(url) {
+    var cola = '', t = url.match(/[.,;:!?)\]]+$/);
+    if (t) { cola = t[0]; url = url.slice(0, -cola.length); }
+    var u;
+    try { u = new URL(url); } catch (e) { return document.createTextNode(url + cola); }
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') return document.createTextNode(url + cola);
+    return el('a', {
+      href: url, target: '_blank', rel: 'noopener noreferrer nofollow', title: url,
+      texto: u.hostname.replace(/^www\./, '')
+    });
+  }
+
+  function afirmacion(a) {
+    var titulo = el('h4', { clase: 'verif__af-titulo' });
+    textoRico(titulo, a.titulo);
+    var caja = el('article', { clase: 'verif__af', 'data-calif': a.calif }, [
+      el('span', { clase: 'verif__sello', texto: SELLO[a.calif] }),
+      titulo
+    ]);
+    if (a.texto.length) {
+      var p = el('p', { clase: 'verif__texto' });
+      textoRico(p, a.texto.join('\n'));
+      caja.appendChild(p);
+    }
+    if (a.fuentes.length) {
+      var ul = el('ul', { clase: 'verif__fuentes', 'aria-label': 'Fuentes' });
+      a.fuentes.forEach(function (f) { ul.appendChild(el('li', {}, [enlaceFuente(f)])); });
+      caja.appendChild(ul);
+    }
+    return caja;
+  }
+
+  function respaldo(valor) {
+    var nivel = valor >= 70 ? 'alto' : valor >= 40 ? 'medio' : 'bajo';
+    return el('div', { clase: 'verif__respaldo', 'data-nivel': nivel }, [
+      el('span', { clase: 'verif__respaldo-rotulo', texto: 'Respaldo de la evidencia' }),
+      el('progress', { max: '100', value: String(valor), 'aria-label': 'Respaldo de la evidencia: ' + valor + ' %' }),
+      el('strong', { texto: valor + ' %' })
+    ]);
+  }
+
+  function pintarResultado(cont, texto) {
+    var items = parsear(texto);
+    cont.setAttribute('data-calif', peorDe(items));
+    items.forEach(function (i) {
+      if (i.tipo === 'titulo') {
+        cont.appendChild(el('h3', { clase: 'verif__titulo', texto: i.texto }));
+      } else if (i.tipo === 'respaldo') {
+        cont.appendChild(respaldo(i.valor));
+      } else if (i.tipo === 'afirmacion') {
+        cont.appendChild(afirmacion(i));
+      } else {
+        var p = el('p', { clase: 'verif__texto' });
+        textoRico(p, i.texto);
+        cont.appendChild(p);
+      }
+    });
   }
 
   function fecha(iso) {
@@ -147,18 +262,14 @@
     cont.textContent = '';
     cont.removeAttribute('data-calif');
     if (j.status === 'done' && j.result) {
-      var c = calificacion(j.result);
-      if (c) cont.setAttribute('data-calif', c);
-      var p = el('p', { clase: 'verif__texto' });
-      textoRico(p, String(j.result));
-      cont.appendChild(p);
+      pintarResultado(cont, String(j.result));
       if (avisoPruebas) cont.appendChild(el('p', { clase: 'verif__nota', texto: avisoPruebas }));
     } else if (j.status === 'in_review') {
-      cont.appendChild(el('p', { clase: 'verif__texto' }, [
-        el('strong', { texto: 'Una persona del equipo lo está revisando. ' }),
+      cont.setAttribute('data-calif', 'espera');
+      cont.appendChild(el('h3', { clase: 'verif__titulo', texto: 'Una persona del equipo lo está revisando' }));
+      cont.appendChild(el('p', { clase: 'verif__texto', texto:
         'Esta consulta toca un tema que revisamos a mano antes de responder, y puede tardar horas. ' +
-        'Podés cerrar la página y volver más tarde: la vas a encontrar en «Mis consultas».'
-      ]));
+        'Podés cerrar la página y volver más tarde: la vas a encontrar en «Mis consultas».' }));
     } else if (j.status === 'failed') {
       cont.appendChild(el('p', { clase: 'verif__texto', texto: 'No se pudo completar. Intentá de nuevo.' }));
     } else {
@@ -172,12 +283,18 @@
   /* propia: la persona ve lo que mandó. En las publicadas no se muestra el mensaje original
      de otra persona: solo la verificación. */
   function itemConsulta(j, propia) {
+    var hecho = j.status === 'done' && j.result ? parsear(String(j.result)) : null;
+    var calif = hecho ? peorDe(hecho) : '';
     var resumen = el('summary', {}, [
       el('span', { clase: 'verif__fecha', texto: fecha(j.published_at && !propia ? j.published_at : j.created_at) })
     ]);
     if (propia) resumen.appendChild(el('span', { clase: 'verif__chip', texto: etiqueta(j.status) }));
-    if (propia) resumen.appendChild(el('span', { clase: 'verif__extracto', texto: extracto(j.text) }));
-    else resumen.appendChild(el('span', { clase: 'verif__extracto', texto: extracto(String(j.result || '').replace(/[*]/g, '')) }));
+    if (calif && calif !== 'sin') {
+      resumen.appendChild(el('span', { clase: 'verif__sello verif__sello--chico', 'data-calif': calif, texto: SELLO[calif] }));
+    }
+    var extractoTexto = propia ? extracto(j.text)
+      : extracto((hecho && titularDe(hecho)) || String(j.result || '').replace(/[*]/g, ''));
+    resumen.appendChild(el('span', { clase: 'verif__extracto', texto: extractoTexto }));
 
     var detalle = el('div', { clase: 'verif__detalle' });
     if (propia) {
@@ -276,6 +393,7 @@
       }
       $('v-texto').value = '';
       $('v-imagen').value = '';
+      mostrarArchivo();
       cuenta();
       envio += 1;
       var res = $('v-resultado');
@@ -288,6 +406,14 @@
       boton.disabled = false;
       error('v-error-envio', NO_DISPONIBLE);
     });
+  }
+
+  function mostrarArchivo() {
+    var f = $('v-imagen').files[0];
+    $('v-archivo-nombre').textContent = f
+      ? f.name + ' (' + (f.size < 1048576 ? Math.max(1, Math.round(f.size / 1024)) + ' KB' : (f.size / 1048576).toFixed(1) + ' MB') + ')'
+      : 'Ninguna imagen elegida';
+    $('v-archivo-quitar').hidden = !f;
   }
 
   function cuenta() {
@@ -306,14 +432,24 @@
       el('label', { 'for': 'v-texto', texto: 'Mensaje' }),
       el('textarea', { id: 'v-texto', name: 'text', rows: '7', maxlength: String(MAX_TEXTO) }),
       el('p', { clase: 'verif__cuenta', id: 'v-cuenta' }),
-      el('label', { 'for': 'v-imagen', texto: 'Imagen (opcional: jpg, png, gif o webp, hasta 5 MB)' }),
-      el('input', { id: 'v-imagen', name: 'image', type: 'file', accept: TIPOS.join(',') }),
+      el('span', { clase: 'verif__rotulo', texto: 'Imagen (opcional: jpg, png, gif o webp, hasta 5 MB)' }),
+      el('div', { clase: 'verif__archivo' }, [
+        el('input', { id: 'v-imagen', name: 'image', type: 'file', accept: TIPOS.join(','), clase: 'verif__archivo-input' }),
+        el('label', { 'for': 'v-imagen', clase: 'boton boton--suave verif__archivo-boton', texto: 'Adjuntar una imagen' }),
+        el('span', { clase: 'verif__archivo-nombre', id: 'v-archivo-nombre', texto: 'Ninguna imagen elegida' }),
+        el('button', { clase: 'verif__archivo-quitar', id: 'v-archivo-quitar', type: 'button', texto: 'Quitar', hidden: true })
+      ]),
       el('p', { clase: 'verif__error', id: 'v-error-envio', role: 'alert', hidden: true }),
       el('button', { clase: 'boton', id: 'v-enviar', type: 'submit', texto: 'Verificar' }),
       el('p', { clase: 'verif__quedan', id: 'v-quedan', role: 'status' })
     ]);
     form.addEventListener('submit', enviar);
     form.querySelector('#v-texto').addEventListener('input', cuenta);
+    form.querySelector('#v-imagen').addEventListener('change', mostrarArchivo);
+    form.querySelector('#v-archivo-quitar').addEventListener('click', function () {
+      $('v-imagen').value = '';
+      mostrarArchivo();
+    });
 
     var resultado = el('div', { clase: 'verif__resultado', id: 'v-resultado', 'aria-live': 'polite', hidden: true });
 
