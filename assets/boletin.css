@@ -2102,3 +2102,58 @@ main > .wrap:last-child > .feedback{margin-bottom:clamp(2.5rem, 6vw, 4rem)}
 .verif__detalle{display:grid; gap:.75rem; padding:0 1rem 1rem}
 .verif__detalle .verif__resultado{margin:0}
 .verif__enviado{margin:0; font-size:.9rem; color:var(--text-muted); white-space:pre-wrap; overflow-wrap:anywhere}
+
+/* En modo claro la tarjeta del codigo, los campos y las consultas se perdian contra el
+   fondo (gris sobre blanco, casi sin borde) y parecian texto suelto. Aqui llevan borde
+   firme, sombra y una tira de color arriba. El oscuro ya se leia bien y no se toca. */
+:root:not([data-theme="dark"]) .verif__panel{
+  background:var(--surface);
+  border:1.5px solid #CBCBD6;
+  border-top:.35rem solid var(--brand-red);
+  box-shadow:var(--shadow-sm);
+}
+:root:not([data-theme="dark"]) .verif input[type="text"],
+:root:not([data-theme="dark"]) .verif textarea{
+  background:var(--surface-2); border-color:#B4B4C2;
+}
+:root:not([data-theme="dark"]) .verif__item{background:var(--surface); border-color:#CBCBD6}
+
+/* ============================================================
+   FRANJA DE «DIAY, ¿ES CIERTO?» EN LA PORTADA
+   Invertida, como el boton de la portada: tinta en claro, blanco en oscuro.
+   ============================================================ */
+.verif-franja{
+  display:grid; gap:1.25rem 2rem; align-items:center;
+  margin:clamp(2.5rem, 6vw, 3.5rem) 0 0;
+  padding:clamp(1.5rem, 4vw, 2.25rem) clamp(1.25rem, 4vw, 2.25rem);
+  --vf-fondo:var(--hero-cta-bg); --vf-texto:var(--hero-cta-fg);
+  background:var(--vf-fondo); color:var(--vf-texto);
+  border-radius:var(--radius);
+}
+:root[data-theme="dark"] .verif-franja{--vf-fondo:var(--surface-3); --vf-texto:var(--text); border:1px solid var(--border)}
+@media (min-width:760px){
+  .verif-franja{grid-template-columns:1fr auto}
+}
+.verif-franja__texto{display:grid; gap:.6rem; justify-items:start}
+.verif-franja__chip{
+  padding:.2rem .65rem; border-radius:999px;
+  background:var(--brand-yellow); color:var(--ink);
+  font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+}
+.verif-franja h2{
+  margin:0; font-family:var(--font-display); font-weight:400; text-transform:uppercase;
+  font-size:clamp(1.7rem, 5vw, 2.4rem); line-height:1.06;
+}
+.verif-franja p{
+  margin:0; max-width:52ch;
+  font-family:var(--font-read); font-size:1.05rem; line-height:1.55;
+  color:color-mix(in srgb, var(--vf-texto) 82%, transparent);
+}
+.verif-franja__acciones{display:grid; gap:.75rem; justify-items:start}
+@media (min-width:760px){.verif-franja__acciones{justify-items:center}}
+.verif-franja__pedir{
+  color:var(--vf-texto); font-size:.9rem; font-weight:600;
+  text-decoration:underline; text-underline-offset:3px;
+}
+.verif-franja__pedir:hover{color:var(--brand-yellow)}
+:root[data-theme="dark"] .verif-franja__pedir:hover{color:var(--brand-yellow)}
