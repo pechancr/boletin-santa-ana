@@ -282,8 +282,8 @@ a{color:inherit}
 @media (max-width:620px){
   .masthead{gap:.15rem; padding-inline:.7rem}
   .nav-link, .menu > summary{padding-inline:.6rem; font-size:.78rem}
-  .nav-link--ediciones .rotulo{display:none}
-  .masthead .back-link .rotulo{display:none}
+  .nav-link--ediciones .rotulo{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0 /* escondido a la vista, no al lector de pantalla */}
+  .masthead .back-link .rotulo{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0 /* escondido a la vista, no al lector de pantalla */}
   /* En la barra de la portada no cabe todo: Agenda va solo con el texto */
   .nav-link--agenda svg{display:none}
   /* El boton de secciones vive pegado al borde izquierdo: si el panel se ancla
@@ -1292,6 +1292,10 @@ main > .wrap:last-child > .feedback{margin-bottom:clamp(2.5rem, 6vw, 4rem)}
   animation-delay:calc(var(--d, 0) * 1ms);
 }
 @keyframes rise{ to{opacity:1; transform:none} }
+/* El logo de la portada es lo mas grande de la pantalla (lo que Google mide como LCP): sube, pero
+   visible desde el principio. Con el fundido desde 0, Lighthouse lo contaba casi un segundo tarde. */
+.hero__logo.rise{opacity:1; animation-name:rise-sube}
+@keyframes rise-sube{ from{transform:translateY(22px)} to{transform:none} }
 
 /* ============================================================
    MOVIMIENTO REDUCIDO
@@ -1614,7 +1618,7 @@ main > .wrap:last-child > .feedback{margin-bottom:clamp(2.5rem, 6vw, 4rem)}
 /* Y en los de 320px Agenda queda solo como icono */
 @media (max-width:340px){
   .nav-link--agenda svg{display:block}
-  .nav-link--agenda .rotulo{display:none}
+  .nav-link--agenda .rotulo{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0 /* escondido a la vista, no al lector de pantalla */}
 }
 
 /* ============================================================
