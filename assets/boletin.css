@@ -38,7 +38,8 @@
 :root{
   /* Marca: colores muestreados del logo real */
   --brand-red:#FF4B33;
-  --brand-red-deep:#E23A22;
+  --brand-red-deep:#CE351F;     /* antes #E23A22: con blanco o sobre blanco no llegaba a 4,5:1 */
+  --brand-red-fuerte:#C93B28;   /* el rojo de la marca para botones con texto blanco (5:1) */
   --brand-yellow:#FAE31E;
   --ink:#0F1115;
 
@@ -52,6 +53,14 @@
   --sec-agenda:#0891B2;
   --sec-sabias:#DB2777;
   --sec:var(--brand-red);
+  /* Version oscura de cada color de seccion, la mas cercana que llega a 4,5:1 (WCAG AA) con
+     blanco y sobre los fondos claros. --sec-fuerte: fondo detras de texto blanco (los dos temas).
+     --sec-texto: texto de color (en oscuro vale el color original). La revisa pruebas/probar.py. */
+  --sec-portada-fuerte:#C93B28; --sec-concejo-fuerte:#2563EB; --sec-barrios-fuerte:#8E6801;
+  --sec-entrevista-fuerte:#0B7E57; --sec-opinion-fuerte:#7C3AED; --sec-servicio-fuerte:#BE470A;
+  --sec-agenda-fuerte:#077894; --sec-sabias-fuerte:#CE2570;
+  --sec-fuerte:var(--brand-red-fuerte);
+  --sec-texto:var(--sec-fuerte);
 
   --surface:#FFFFFF;
   --surface-2:#F4F4F7;
@@ -108,14 +117,16 @@
    --sec para si mismo y sus hijos: etiquetas, marcadores de
    imagen y acentos toman el color solos.
    ------------------------------------------------------------ */
-[data-seccion="portada"]           {--sec:var(--sec-portada)}
-[data-seccion="desde-el-concejo"]  {--sec:var(--sec-concejo)}
-[data-seccion="desde-los-barrios"] {--sec:var(--sec-barrios)}
-[data-seccion="entrevista-del-mes"]{--sec:var(--sec-entrevista)}
-[data-seccion="opinion"]           {--sec:var(--sec-opinion)}
-[data-seccion="servicio-comunal"]  {--sec:var(--sec-servicio)}
-[data-seccion="agenda"]            {--sec:var(--sec-agenda)}
-[data-seccion="sabias-que"]        {--sec:var(--sec-sabias)}
+[data-seccion="portada"]           {--sec:var(--sec-portada); --sec-fuerte:var(--sec-portada-fuerte); --sec-texto:var(--sec-fuerte)}
+[data-seccion="desde-el-concejo"]  {--sec:var(--sec-concejo); --sec-fuerte:var(--sec-concejo-fuerte); --sec-texto:var(--sec-fuerte)}
+[data-seccion="desde-los-barrios"] {--sec:var(--sec-barrios); --sec-fuerte:var(--sec-barrios-fuerte); --sec-texto:var(--sec-fuerte)}
+[data-seccion="entrevista-del-mes"]{--sec:var(--sec-entrevista); --sec-fuerte:var(--sec-entrevista-fuerte); --sec-texto:var(--sec-fuerte)}
+[data-seccion="opinion"]           {--sec:var(--sec-opinion); --sec-fuerte:var(--sec-opinion-fuerte); --sec-texto:var(--sec-fuerte)}
+[data-seccion="servicio-comunal"]  {--sec:var(--sec-servicio); --sec-fuerte:var(--sec-servicio-fuerte); --sec-texto:var(--sec-fuerte)}
+[data-seccion="agenda"]            {--sec:var(--sec-agenda); --sec-fuerte:var(--sec-agenda-fuerte); --sec-texto:var(--sec-fuerte)}
+[data-seccion="sabias-que"]        {--sec:var(--sec-sabias); --sec-fuerte:var(--sec-sabias-fuerte); --sec-texto:var(--sec-fuerte)}
+/* En oscuro, el texto de color va con el tono original: sobre fondo oscuro ya contrasta. */
+:root[data-theme="dark"], :root[data-theme="dark"] [data-seccion]{--sec-texto:var(--sec)}
 
 *,*::before,*::after{box-sizing:border-box}
 
@@ -148,7 +159,7 @@ a{color:inherit}
 
 .skip-link{
   position:absolute; left:12px; top:-60px; z-index:999;
-  background:var(--brand-red); color:#fff;
+  background:var(--brand-red-fuerte); color:#fff;
   padding:12px 18px; border-radius:0 0 10px 10px;
   font-weight:600; text-decoration:none;
   transition:top .2s var(--ease);
@@ -756,7 +767,7 @@ main > .wrap:last-child > .feedback{margin-bottom:clamp(2.5rem, 6vw, 4rem)}
 }
 .siguiente__rotulo{
   font-size:.85rem; font-weight:600;
-  color:color-mix(in srgb, var(--sec) 70%, var(--text));
+  color:color-mix(in srgb, var(--sec-texto) 70%, var(--text));
 }
 .siguiente__titulo{
   margin:0;
@@ -828,8 +839,8 @@ main > .wrap:last-child > .feedback{margin-bottom:clamp(2.5rem, 6vw, 4rem)}
 }
 .guia-card__ver{border:1.5px solid var(--sec); color:var(--text)}
 .guia-card__ver:hover{background:color-mix(in srgb, var(--sec) 12%, var(--surface))}
-.guia-card__bajar{background:var(--sec); color:#fff}
-.guia-card__bajar:hover{background:color-mix(in srgb, var(--sec) 82%, #000)}
+.guia-card__bajar{background:var(--sec-fuerte); color:#fff}
+.guia-card__bajar:hover{background:color-mix(in srgb, var(--sec-fuerte) 82%, #000)}
 .guia-card__bajar svg{width:16px; height:16px}
 .guia-card__acciones a{white-space:nowrap}
 @media (max-width:520px){
@@ -867,7 +878,7 @@ main > .wrap:last-child > .feedback{margin-bottom:clamp(2.5rem, 6vw, 4rem)}
 .boton{
   display:inline-flex; align-items:center; gap:.6rem;
   padding:.9rem 1.7rem;
-  background:var(--brand-red); color:#fff;
+  background:var(--brand-red-fuerte); color:#fff;
   font-family:var(--font-ui); font-size:.95rem; font-weight:700;
   border:none; border-radius:999px;
   text-decoration:none; cursor:pointer;
@@ -876,7 +887,7 @@ main > .wrap:last-child > .feedback{margin-bottom:clamp(2.5rem, 6vw, 4rem)}
 }
 .boton:hover{
   transform:translateY(-2px);
-  background:var(--brand-red-deep);
+  background:color-mix(in srgb, var(--brand-red-fuerte) 85%, #000);
   box-shadow:0 14px 32px -10px color-mix(in srgb, var(--brand-red) 80%, transparent);
 }
 .boton svg{width:16px; height:16px}
@@ -1440,7 +1451,7 @@ main > .wrap:last-child > .feedback{margin-bottom:clamp(2.5rem, 6vw, 4rem)}
   display:grid; place-items:center;
   aspect-ratio:1;
   border-radius:12px;
-  background:var(--sec);
+  background:var(--sec-fuerte);
   color:#fff;
   line-height:1;
 }
@@ -1483,8 +1494,10 @@ main > .wrap:last-child > .feedback{margin-bottom:clamp(2.5rem, 6vw, 4rem)}
   background:var(--surface-3);
   border-radius:999px;
 }
-.evento--pasado{opacity:.55}
-.evento--pasado .evento__fecha{background:var(--text-muted)}
+/* Antes opacity:.55, que bajaba todo el texto a 2:1. Ahora se apagan los colores, no el contraste. */
+.evento--pasado .evento__titulo{color:var(--text-muted)}
+.evento--pasado .evento__fecha{background:var(--surface-3); color:var(--text-muted)}
+.evento--pasado .evento__datos svg{color:var(--text-muted)}
 
 .agenda-info{
   margin:clamp(2rem, 5vw, 3rem) 0 0;
@@ -1538,9 +1551,11 @@ main > .wrap:last-child > .feedback{margin-bottom:clamp(2.5rem, 6vw, 4rem)}
    La arma boletin.js con la fecha de quien lee. En celular no va:
    ahi queda solo el boton Agenda de la barra.
    ============================================================ */
-.nav-link--agenda{border-color:var(--sec-agenda); color:var(--sec-agenda)}
+.nav-link--agenda{border-color:var(--sec-agenda); color:var(--sec-agenda-fuerte)}
+:root[data-theme="dark"] .nav-link--agenda{color:var(--sec-agenda)}
 .nav-link--agenda:hover,
-.nav-link--agenda[aria-current="page"]{background:var(--surface-2); color:var(--sec-agenda); border-color:var(--sec-agenda)}
+.nav-link--agenda[aria-current="page"]{background:var(--surface-2); color:var(--sec-agenda-fuerte); border-color:var(--sec-agenda)}
+:root[data-theme="dark"] .nav-link--agenda[aria-current="page"]{color:var(--sec-agenda)}
 
 .semana{padding-block:clamp(2rem, 5vw, 3rem) 0}
 .semana .section-head{border-bottom-color:var(--sec); align-items:center}
@@ -1576,7 +1591,7 @@ main > .wrap:last-child > .feedback{margin-bottom:clamp(2.5rem, 6vw, 4rem)}
   font-family:var(--font-display); font-weight:400; font-size:1.9rem;
   line-height:1; letter-spacing:0; color:var(--text);
 }
-.es-hoy .semana__fecha span:first-child{color:var(--sec)}
+.es-hoy .semana__fecha span:first-child{color:var(--sec-texto)}
 .semana__evento{
   display:flex; flex-direction:column; gap:.15rem;
   padding:.55rem .65rem; border-left:3px solid var(--sec); border-radius:8px;
@@ -1888,7 +1903,7 @@ main > .wrap:last-child > .feedback{margin-bottom:clamp(2.5rem, 6vw, 4rem)}
 .instalar p strong{display:block}
 .instalar__si{
   flex:none; padding:.55rem 1rem; border:0; border-radius:999px;
-  background:var(--brand-red); color:#fff; font:inherit; font-weight:700; cursor:pointer;
+  background:var(--brand-red-fuerte); color:#fff; font:inherit; font-weight:700; cursor:pointer;
 }
 .instalar__no{
   flex:none; width:2rem; height:2rem; border:0; border-radius:50%;
@@ -1947,7 +1962,7 @@ main > .wrap:last-child > .feedback{margin-bottom:clamp(2.5rem, 6vw, 4rem)}
 .footer__redes-inner{display:flex; align-items:center; justify-content:space-between; gap:1.3rem 2rem; flex-wrap:wrap}
 .footer__redes-texto{display:flex; flex-direction:column; gap:.3rem; max-width:34rem}
 .footer__redes-texto strong{font-family:var(--font-ui); font-size:clamp(1.3rem, 3.4vw, 1.75rem); font-weight:700; line-height:1.15; color:#fff}
-.footer__redes-texto span{font-size:.95rem; color:rgba(255,255,255,.92)}
+.footer__redes-texto span{font-size:.95rem; color:#fff}
 .footer__iconos{display:flex; flex-wrap:nowrap; gap:.9rem}
 .footer__iconos a{display:grid; place-items:center; width:3.2rem; height:3.2rem; border-radius:50%; background:#fff; color:var(--brand-red-deep); box-shadow:0 4px 12px rgba(0,0,0,.18); transition:transform .2s var(--ease), background .2s var(--ease), color .2s var(--ease)}
 .footer__iconos svg{width:1.6rem; height:1.6rem}
