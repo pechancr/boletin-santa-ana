@@ -1,5 +1,5 @@
 /* ¡Diay! Santa Ana — service worker. Lo genera plantilla/generar.py. */
-var VERSION = 'diay-20261119221318';
+var VERSION = 'diay-20261127215001';
 var PRECARGA = ["/", "/ediciones/", "/assets/boletin.css?v=1ac88519", "/assets/boletin.js?v=24c41e52", "/assets/logo-claro.png", "/assets/logo-oscuro.png", "/assets/icono-192.png", "/assets/fuentes/anton-latin-ext.woff2", "/assets/fuentes/anton-latin.woff2", "/assets/fuentes/inter-latin-ext.woff2", "/assets/fuentes/inter-latin.woff2", "/assets/fuentes/newsreader-italica-latin-ext.woff2", "/assets/fuentes/newsreader-italica-latin.woff2", "/assets/fuentes/newsreader-latin-ext.woff2", "/assets/fuentes/newsreader-latin.woff2", "/ediciones/2026-11/", "/ediciones/2026-11/portada.html", "/ediciones/2026-11/desde-el-concejo.html", "/ediciones/2026-11/entrevista-del-mes.html", "/ediciones/2026-11/sabias-que.html", "/ediciones/2026-11/opinion.html", "/ediciones/2026-11/servicio-comunal.html", "/ediciones/2026-11/agenda.html"];
 
 self.addEventListener('install', function (e) {
