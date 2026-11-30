@@ -2254,3 +2254,67 @@ main > .wrap:last-child > .feedback{margin-bottom:clamp(2.5rem, 6vw, 4rem)}
   text-decoration:underline; text-underline-offset:3px;
 }
 :root:not([data-theme="dark"]) .verif__af{background:var(--surface); border-color:#CBCBD6; border-left-color:var(--calif, #CBCBD6)}
+
+/* ============================================================
+   ENLACES — /enlaces/, la pagina del codigo QR (generar_enlaces)
+   Una columna angosta: se abre casi siempre desde un celular.
+   ============================================================ */
+.enlaces{max-width:560px; padding:clamp(1.25rem, 4vw, 2rem) 0 clamp(2.5rem, 6vw, 4rem)}
+.enlaces__cabeza{display:grid; justify-items:center; gap:.85rem; text-align:center; margin-bottom:1.75rem}
+.enlaces__logo{width:min(64vw, 260px); height:auto; filter:var(--hero-logo-sombra)}
+.enlaces__lema{
+  margin:.35rem 0 0;
+  font-family:var(--font-display); font-weight:400; text-transform:uppercase;
+  font-size:clamp(1.45rem, 6vw, 2rem); line-height:1.06; letter-spacing:.005em;
+  text-wrap:balance;
+}
+.enlaces__lema em{font-style:normal; color:var(--brand-red-deep)}
+:root[data-theme="dark"] .enlaces__lema em{color:var(--brand-yellow)}
+.enlaces__bajada{margin:0; max-width:40ch; color:var(--text-muted); font-family:var(--font-read); font-size:1.02rem; line-height:1.55}
+
+.enlaces__lista{display:grid; gap:.7rem}
+.enlaces__lista:focus{outline:none}
+.enlace{
+  --c:var(--brand-red-fuerte);
+  display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:.95rem;
+  padding:.8rem 1rem .8rem .8rem;
+  background:var(--surface); color:var(--text);
+  border:1px solid var(--border); border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  text-decoration:none;
+  transition:transform .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease);
+}
+.enlace:hover{transform:translateY(-2px); border-color:var(--c); box-shadow:var(--shadow-lg)}
+.enlace:focus-visible{outline:3px solid var(--c); outline-offset:3px}
+.enlace__icono{
+  width:48px; height:48px; border-radius:14px;
+  display:grid; place-items:center;
+  background:var(--c); color:#fff;
+}
+.enlace__icono svg{width:26px; height:26px}
+.enlace__texto{display:grid; gap:.1rem; min-width:0}
+.enlace__texto strong{font-size:1.05rem; font-weight:700; line-height:1.25}
+.enlace__texto span{font-size:.88rem; color:var(--text-muted); overflow-wrap:anywhere}
+.enlace > svg{width:20px; height:20px; color:var(--text-muted); transition:transform .25s var(--ease)}
+.enlace:hover > svg{transform:translateX(3px); color:var(--c)}
+
+/* La edicion del mes va primero y llena: es lo mas importante. */
+.enlace--edicion{background:var(--brand-red-fuerte); border-color:var(--brand-red-fuerte); color:#fff}
+.enlace--edicion .enlace__icono{background:#fff; color:var(--brand-red-fuerte)}
+.enlace--edicion .enlace__texto span, .enlace--edicion > svg, .enlace--edicion:hover > svg{color:#fff}
+.enlace--edicion .enlace__texto strong{font-size:1.15rem}
+
+.enlace--whatsapp {--c:var(--sec-entrevista-fuerte)}
+.enlace--instagram{--c:var(--sec-sabias-fuerte)}
+.enlace--facebook {--c:var(--sec-concejo-fuerte)}
+.enlace--guias    {--c:var(--sec-servicio-fuerte)}
+.enlace--ediciones{--c:var(--sec-agenda-fuerte)}
+.enlace--opina    {--c:var(--sec-opinion-fuerte)}
+.enlace--correo   {--c:var(--sec-barrios-fuerte)}
+.enlace--tiktok, .enlace--x{--c:var(--ink)}
+:root[data-theme="dark"] .enlace--tiktok .enlace__icono,
+:root[data-theme="dark"] .enlace--x .enlace__icono{background:#fff; color:var(--ink)}
+:root[data-theme="dark"] .enlace--tiktok:hover, :root[data-theme="dark"] .enlace--x:hover{border-color:#fff}
+
+/* El boton del tema arriba a la derecha, donde esta en todas las paginas. */
+.enlaces__barra{display:flex; justify-content:flex-end; margin:-.75rem 0 .25rem}
