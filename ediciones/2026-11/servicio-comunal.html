@@ -41,7 +41,7 @@
   /* Campaña del mes. La lista y sus zonas viven en CAMPANAS (armazon.py);
      aquí solo se elige la que toca hoy, o la de ?campana=<id> para probar. */
   try {
-    var C = [{"id": "octubre-rosa", "desde": "10-01", "hasta": "10-31", "zonas": "linea resplandor pastilla lema boton opina aviso logo", "colores": {"claro": {"principal": "#E0457B", "fuerte": "#C2185B", "suave": "#FDE2EC"}, "oscuro": {"principal": "#F472B6", "fuerte": "#F9A8D4", "suave": "#3A1626"}}}, {"id": "noviembre-voz", "desde": "11-01", "hasta": "11-30", "zonas": "linea pastilla lema boton aviso paisaje", "colores": {"claro": {"principal": "#2F6FED", "fuerte": "#1F3A93", "suave": "#E3ECFF"}, "oscuro": {"principal": "#7FA8FF", "fuerte": "#BBD0FF", "suave": "#15213D"}}}], r = document.documentElement, d = new Date();
+    var C = [{"id": "octubre-rosa", "desde": "10-01", "hasta": "10-31", "zonas": "linea resplandor pastilla lema boton opina aviso logo", "colores": {"claro": {"principal": "#E0457B", "fuerte": "#C2185B", "suave": "#FDE2EC"}, "oscuro": {"principal": "#F472B6", "fuerte": "#F9A8D4", "suave": "#3A1626"}}}, {"id": "noviembre-voz", "desde": "11-01", "hasta": "11-30", "zonas": "linea pastilla lema boton aviso paisaje", "colores": {"claro": {"principal": "#2F6FED", "fuerte": "#1F3A93", "suave": "#E3ECFF"}, "oscuro": {"principal": "#7FA8FF", "fuerte": "#BBD0FF", "suave": "#15213D"}}}, {"id": "diciembre-navidad", "desde": "12-01", "hasta": "12-31", "zonas": "linea resplandor pastilla lema boton opina aviso pie nieve", "colores": {"claro": {"principal": "#15803D", "fuerte": "#14532D", "suave": "#DCFCE7"}, "oscuro": {"principal": "#4ADE80", "fuerte": "#86EFAC", "suave": "#0F2A1A"}}}], r = document.documentElement, d = new Date();
     var hoy = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
     var pedida = (location.search.match(/[?&]campana=([a-z0-9-]+)/) || [])[1];
     var c = C.filter(function (x) {
@@ -88,7 +88,7 @@
 
 <link rel="preload" href="../../assets/fuentes/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/boletin.css?v=326494a3">
+<link rel="stylesheet" href="../../assets/boletin.css?v=ae59c392">
 <link rel="alternate" type="application/rss+xml" title="¡Diay! Santa Ana" href="https://diaycostarica.com/feed.xml">
 </head>
 <body>
@@ -105,25 +105,38 @@
 
   <details class="menu">
     <summary>
-      Secciones
-      <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      <svg class="menu__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      Menú
     </summary>
-    <nav class="menu__panel" aria-label="Secciones de esta edición">
+    <nav class="menu__panel" aria-label="Menú">
+      <div class="menu__col">
+      <p class="menu__grupo">En esta edición</p>
       <a class="menu__item" data-seccion="portada" href="portada.html">Portada</a>
       <a class="menu__item" data-seccion="desde-el-concejo" href="desde-el-concejo.html">Desde el Concejo</a>
       <a class="menu__item" data-seccion="entrevista-del-mes" href="entrevista-del-mes.html">Entrevista del mes</a>
       <a class="menu__item" data-seccion="sabias-que" href="sabias-que.html">¿Sabías que…?</a>
       <a class="menu__item" data-seccion="opinion" href="opinion.html">Opinión</a>
       <a class="menu__item" data-seccion="servicio-comunal" href="servicio-comunal.html" aria-current="page">Servicio comunal</a>
-      <a class="menu__item" data-seccion="agenda" href="agenda.html">Agenda</a>
+      <a class="menu__item menu__item--agenda" data-seccion="agenda" href="agenda.html">Agenda</a>
+      </div>
+      <div class="menu__col menu__col--mas">
+      <p class="menu__grupo">Más de ¡Diay!</p>
+      <a class="menu__item menu__item--extra" href="#suscribir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg> Recibí ¡Diay! en tu correo</a>
+      <a class="menu__item menu__item--extra" href="../../elecciones-2028/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="12" width="17" height="8.5" rx="1.5"/><path d="M8 12V4.5h8V12"/><path d="m10 8.3 1.4 1.4 2.6-2.7"/></svg> Elecciones municipales 2028</a>
+      <a class="menu__item menu__item--extra" href="../../diay-es-cierto/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="m7.8 10.6 1.9 1.9 3.4-3.6"/></svg> Diay, ¿es cierto? (beta)</a>
+      <a class="menu__item menu__item--extra" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg> Ediciones anteriores</a>
+      <a class="menu__item menu__item--extra" href="../../guias-practicas/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Guías para tener a mano</a>
+      <a class="menu__item menu__item--extra" href="../../secciones/en-alianza/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l4-4 5 3 5-3 4 4-9 8z"/><path d="M8 13l2 2M11 12l2 2"/></svg> Comunicados y alianzas</a>
+      <a class="menu__item menu__item--extra menu__item--ayuda" href="../../ayuda/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg> Ayuda en caso de violencia</a>
+      </div>
     </nav>
   </details>
-
-  <a class="nav-link nav-link--agenda" href="agenda.html">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-    <span class="rotulo">Agenda</span>
-  </a>
-
+  <nav class="masthead__accesos" aria-label="Accesos">
+    <a class="acceso acceso--correo" href="#suscribir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span class="acceso__rotulo">Suscribite</span></a>
+    <a class="acceso acceso--elecciones" href="../../elecciones-2028/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="12" width="17" height="8.5" rx="1.5"/><path d="M8 12V4.5h8V12"/><path d="m10 8.3 1.4 1.4 2.6-2.7"/></svg><span class="acceso__rotulo"><span class="acceso__largo">Elecciones municipales 2028</span><span class="acceso__corto">Municipales</span></span></a>
+    <a class="acceso acceso--cierto" href="../../diay-es-cierto/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="m7.8 10.6 1.9 1.9 3.4-3.6"/></svg><span class="acceso__rotulo">¿Es cierto?<span class="acceso__beta">beta</span></span></a>
+    <a class="acceso acceso--ayuda" href="../../ayuda/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg><span class="acceso__rotulo">Ayuda</span></a>
+  </nav>
   <span class="masthead__spacer"></span>
 
   <img class="masthead__logo logo-light" src="../../assets/logo-claro.png" alt="¡Diay! Santa Ana" width="1052" height="682">
@@ -136,6 +149,14 @@
     <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a6.8 6.8 0 0 0 11.1 11.1Z"/></svg>
   </button>
 </header>
+<nav class="accesos-fila" aria-label="Accesos del boletín">
+  <div class="accesos-fila__inner">
+    <a class="acceso acceso--correo" href="#suscribir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span class="acceso__rotulo">Suscribite</span></a>
+    <a class="acceso acceso--elecciones" href="../../elecciones-2028/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="12" width="17" height="8.5" rx="1.5"/><path d="M8 12V4.5h8V12"/><path d="m10 8.3 1.4 1.4 2.6-2.7"/></svg><span class="acceso__rotulo"><span class="acceso__largo">Elecciones municipales 2028</span><span class="acceso__corto">Municipales</span></span></a>
+    <a class="acceso acceso--cierto" href="../../diay-es-cierto/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="m7.8 10.6 1.9 1.9 3.4-3.6"/></svg><span class="acceso__rotulo">¿Es cierto?<span class="acceso__beta">beta</span></span></a>
+    <a class="acceso acceso--ayuda" href="../../ayuda/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg><span class="acceso__rotulo">Ayuda</span></a>
+  </div>
+</nav>
 
 <main id="contenido">
   <article>
@@ -273,6 +294,26 @@
         <a class="related__todo" href="../../secciones/servicio-comunal/">Ver todo <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
       </div>
       <div class="related__grid">
+        <a class="rel-card" data-seccion="servicio-comunal" href="../2026-12/servicio-comunal.html">
+          <span class="chip">Diciembre 2026</span>
+          <h3>Fiestas sin sustos</h3>
+          <span>2 min de lectura</span>
+        </a>
+        <a class="rel-card" data-seccion="servicio-comunal" href="../2026-12/servicio-comunal-bienestar-animal.html">
+          <span class="chip">Diciembre 2026</span>
+          <h3>Entrevista: Bienestar Animal</h3>
+          <span>3 min de lectura</span>
+        </a>
+        <a class="rel-card" data-seccion="servicio-comunal" href="../2026-12/servicio-comunal-regalos.html">
+          <span class="chip">Diciembre 2026</span>
+          <h3>Regalos hechos en casa</h3>
+          <span>3 min de lectura</span>
+        </a>
+        <a class="rel-card" data-seccion="servicio-comunal" href="../2026-12/servicio-comunal-pisav.html">
+          <span class="chip">Diciembre 2026</span>
+          <h3>Guía PISAV</h3>
+          <span>4 min de lectura</span>
+        </a>
         <a class="rel-card" data-seccion="servicio-comunal" href="../2026-10/servicio-comunal.html">
           <span class="chip">Octubre 2026</span>
           <h3>Cómo navegar la información hecha por IA</h3>
@@ -289,6 +330,7 @@
         Dejanos tu opinión
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
       </a>
+      <p class="feedback__correo">¿Viste un error o tenés un reclamo formal sobre esta nota? Escribinos a <a href="mailto:info@diaycostarica.com?subject=Sobre%20la%20nota%3A%20Si%20sal%C3%ADs%20a%20manifestarte">info@diaycostarica.com</a> y lo revisamos.</p>
     </section>
   </div>
 </main>
@@ -309,7 +351,7 @@
       </div>
     </div>
   </nav>
-  <section class="suscribir suscribir--pie wrap" aria-labelledby="suscribir-pie-titulo">
+  <section class="suscribir suscribir--pie wrap" id="suscribir" aria-labelledby="suscribir-pie-titulo">
     <div class="suscribir__texto">
       <h2 id="suscribir-pie-titulo">Recibí ¡Diay! en tu correo</h2>
       <p>Una vez al mes, cuando sale la edición nueva. Nada más.</p>
@@ -346,6 +388,6 @@
 </footer>
 
 
-<script src="../../assets/boletin.js?v=24c41e52" defer></script>
+<script src="../../assets/boletin.js?v=c6c8c37f" defer></script>
 </body>
 </html>

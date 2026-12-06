@@ -39,7 +39,7 @@
   /* Campaña del mes. La lista y sus zonas viven en CAMPANAS (armazon.py);
      aquí solo se elige la que toca hoy, o la de ?campana=<id> para probar. */
   try {
-    var C = [{"id": "octubre-rosa", "desde": "10-01", "hasta": "10-31", "zonas": "linea resplandor pastilla lema boton opina aviso logo", "colores": {"claro": {"principal": "#E0457B", "fuerte": "#C2185B", "suave": "#FDE2EC"}, "oscuro": {"principal": "#F472B6", "fuerte": "#F9A8D4", "suave": "#3A1626"}}}, {"id": "noviembre-voz", "desde": "11-01", "hasta": "11-30", "zonas": "linea pastilla lema boton aviso paisaje", "colores": {"claro": {"principal": "#2F6FED", "fuerte": "#1F3A93", "suave": "#E3ECFF"}, "oscuro": {"principal": "#7FA8FF", "fuerte": "#BBD0FF", "suave": "#15213D"}}}], r = document.documentElement, d = new Date();
+    var C = [{"id": "octubre-rosa", "desde": "10-01", "hasta": "10-31", "zonas": "linea resplandor pastilla lema boton opina aviso logo", "colores": {"claro": {"principal": "#E0457B", "fuerte": "#C2185B", "suave": "#FDE2EC"}, "oscuro": {"principal": "#F472B6", "fuerte": "#F9A8D4", "suave": "#3A1626"}}}, {"id": "noviembre-voz", "desde": "11-01", "hasta": "11-30", "zonas": "linea pastilla lema boton aviso paisaje", "colores": {"claro": {"principal": "#2F6FED", "fuerte": "#1F3A93", "suave": "#E3ECFF"}, "oscuro": {"principal": "#7FA8FF", "fuerte": "#BBD0FF", "suave": "#15213D"}}}, {"id": "diciembre-navidad", "desde": "12-01", "hasta": "12-31", "zonas": "linea resplandor pastilla lema boton opina aviso pie nieve", "colores": {"claro": {"principal": "#15803D", "fuerte": "#14532D", "suave": "#DCFCE7"}, "oscuro": {"principal": "#4ADE80", "fuerte": "#86EFAC", "suave": "#0F2A1A"}}}], r = document.documentElement, d = new Date();
     var hoy = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
     var pedida = (location.search.match(/[?&]campana=([a-z0-9-]+)/) || [])[1];
     var c = C.filter(function (x) {
@@ -86,7 +86,7 @@
 
 <link rel="preload" href="../../assets/fuentes/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/boletin.css?v=326494a3">
+<link rel="stylesheet" href="../../assets/boletin.css?v=ae59c392">
 <link rel="alternate" type="application/rss+xml" title="¡Diay! Santa Ana" href="https://diaycostarica.com/feed.xml">
 </head>
 <body>
@@ -103,7 +103,7 @@
   </a>
 </div>
 
-<header class="masthead masthead--flotante" id="masthead">
+<header class="masthead masthead--portada" id="masthead">
   <a class="masthead__home" href="./" aria-label="Portada de la edición">
     <img class="masthead__logo logo-light" src="../../assets/logo-claro.png" alt="¡Diay! Santa Ana" width="1052" height="682">
   <img class="masthead__logo logo-dark" src="../../assets/logo-oscuro.png" alt="¡Diay! Santa Ana" width="1052" height="682">
@@ -113,32 +113,42 @@
 
   <details class="menu">
     <summary>
-      Secciones
-      <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      <svg class="menu__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      Menú
     </summary>
-    <nav class="menu__panel" aria-label="Secciones de esta edición">
+    <nav class="menu__panel" aria-label="Menú">
+      <div class="menu__col">
+      <p class="menu__grupo">En esta edición</p>
       <a class="menu__item" data-seccion="portada" href="portada.html">Portada</a>
       <a class="menu__item" data-seccion="desde-el-concejo" href="desde-el-concejo.html">Desde el Concejo</a>
-      <a class="menu__item" data-seccion="desde-los-barrios" href="desde-los-barrios.html">Desde los barrios · Acompañar para aprender</a>
-      <a class="menu__item" data-seccion="desde-los-barrios" href="desde-los-barrios-espacios-verdes.html">Desde los barrios · Más que cemento</a>
+      <p class="menu__seccion" data-seccion="desde-los-barrios">Desde los barrios</p>
+      <a class="menu__item menu__item--sub" data-seccion="desde-los-barrios" href="desde-los-barrios.html">Acompañar para aprender</a>
+      <a class="menu__item menu__item--sub" data-seccion="desde-los-barrios" href="desde-los-barrios-espacios-verdes.html">Más que cemento</a>
       <a class="menu__item" data-seccion="sabias-que" href="sabias-que.html">¿Sabías que…?</a>
-      <a class="menu__item" data-seccion="opinion" href="opinion.html">Opinión · Recuperemos el paisaje</a>
-      <a class="menu__item" data-seccion="opinion" href="opinion-contraloria.html">Opinión · La Contraloría imprueba ₡1.400 millones</a>
+      <p class="menu__seccion" data-seccion="opinion">Opinión</p>
+      <a class="menu__item menu__item--sub" data-seccion="opinion" href="opinion.html">Recuperemos el paisaje</a>
+      <a class="menu__item menu__item--sub" data-seccion="opinion" href="opinion-contraloria.html">La Contraloría imprueba ₡1.400 millones</a>
       <a class="menu__item" data-seccion="servicio-comunal" href="servicio-comunal.html">Servicio comunal</a>
-      <a class="menu__item" data-seccion="agenda" href="agenda.html">Agenda</a>
+      <a class="menu__item menu__item--agenda" data-seccion="agenda" href="agenda.html">Agenda</a>
+      </div>
+      <div class="menu__col menu__col--mas">
+      <p class="menu__grupo">Más de ¡Diay!</p>
+      <a class="menu__item menu__item--extra" href="#suscribir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg> Recibí ¡Diay! en tu correo</a>
+      <a class="menu__item menu__item--extra" href="../../elecciones-2028/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="12" width="17" height="8.5" rx="1.5"/><path d="M8 12V4.5h8V12"/><path d="m10 8.3 1.4 1.4 2.6-2.7"/></svg> Elecciones municipales 2028</a>
+      <a class="menu__item menu__item--extra" href="../../diay-es-cierto/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="m7.8 10.6 1.9 1.9 3.4-3.6"/></svg> Diay, ¿es cierto? (beta)</a>
+      <a class="menu__item menu__item--extra" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg> Ediciones anteriores</a>
+      <a class="menu__item menu__item--extra" href="../../guias-practicas/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Guías para tener a mano</a>
+      <a class="menu__item menu__item--extra" href="../../secciones/en-alianza/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l4-4 5 3 5-3 4 4-9 8z"/><path d="M8 13l2 2M11 12l2 2"/></svg> Comunicados y alianzas</a>
+      <a class="menu__item menu__item--extra menu__item--ayuda" href="../../ayuda/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg> Ayuda en caso de violencia</a>
+      </div>
     </nav>
   </details>
-
-  <a class="nav-link nav-link--ediciones" href="../" aria-label="Ediciones">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-    <span class="rotulo">Ediciones</span>
-  </a>
-
-  <a class="nav-link nav-link--agenda" href="agenda.html">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-    <span class="rotulo">Agenda</span>
-  </a>
-
+  <nav class="masthead__accesos" aria-label="Accesos">
+    <a class="acceso acceso--correo" href="#suscribir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span class="acceso__rotulo">Suscribite</span></a>
+    <a class="acceso acceso--elecciones" href="../../elecciones-2028/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="12" width="17" height="8.5" rx="1.5"/><path d="M8 12V4.5h8V12"/><path d="m10 8.3 1.4 1.4 2.6-2.7"/></svg><span class="acceso__rotulo"><span class="acceso__largo">Elecciones municipales 2028</span><span class="acceso__corto">Municipales</span></span></a>
+    <a class="acceso acceso--cierto" href="../../diay-es-cierto/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="m7.8 10.6 1.9 1.9 3.4-3.6"/></svg><span class="acceso__rotulo">¿Es cierto?<span class="acceso__beta">beta</span></span></a>
+    <a class="acceso acceso--ayuda" href="../../ayuda/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg><span class="acceso__rotulo">Ayuda</span></a>
+  </nav>
   <span class="masthead__spacer"></span>
 
   <a class="nav-link nav-link--cta" href="https://forms.gle/9AAFWWuwYa7f2BU98" target="_blank" rel="noopener">Opiná</a>
@@ -148,6 +158,14 @@
     <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a6.8 6.8 0 0 0 11.1 11.1Z"/></svg>
   </button>
 </header>
+<nav class="accesos-fila" aria-label="Accesos del boletín">
+  <div class="accesos-fila__inner">
+    <a class="acceso acceso--correo" href="#suscribir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span class="acceso__rotulo">Suscribite</span></a>
+    <a class="acceso acceso--elecciones" href="../../elecciones-2028/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="12" width="17" height="8.5" rx="1.5"/><path d="M8 12V4.5h8V12"/><path d="m10 8.3 1.4 1.4 2.6-2.7"/></svg><span class="acceso__rotulo"><span class="acceso__largo">Elecciones municipales 2028</span><span class="acceso__corto">Municipales</span></span></a>
+    <a class="acceso acceso--cierto" href="../../diay-es-cierto/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="m7.8 10.6 1.9 1.9 3.4-3.6"/></svg><span class="acceso__rotulo">¿Es cierto?<span class="acceso__beta">beta</span></span></a>
+    <a class="acceso acceso--ayuda" href="../../ayuda/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg><span class="acceso__rotulo">Ayuda</span></a>
+  </div>
+</nav>
 
 <main>
 
@@ -175,6 +193,10 @@
         <span class="campana-aviso__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span>
         <p><strong>Noviembre es el mes de la voz.</strong> Reunirse y expresarse en paz es un derecho de todas y todos. Este mes contamos cómo se alza la voz sin dejar de cuidarnos: por el trabajo, la educación, la familia y todo lo que nos importa.</p>
       </aside>
+      <aside class="campana-aviso rise" style="--d:460" data-campana="diciembre-navidad" aria-label="Felices fiestas, Santa Ana.">
+        <span class="campana-aviso__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7Z"/></svg></span>
+        <p><strong>Felices fiestas, Santa Ana.</strong> Gracias por leernos este año. Que diciembre nos encuentre cerca de los nuestros, comprando en el barrio y cuidando a quienes la pólvora asusta.</p>
+      </aside>
       <a class="hero__cta rise" style="--d:520" href="#titulares">
         Ver los titulares
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
@@ -185,8 +207,8 @@
   <div class="banda-secciones">
     <nav class="secciones wrap" aria-label="Secciones de esta edición">
       <a data-seccion="portada" href="portada.html">Portada</a>
-      <a data-seccion="desde-el-concejo" href="desde-el-concejo.html">Desde el Concejo</a>
-      <a data-seccion="desde-los-barrios" href="desde-los-barrios.html">Desde los barrios</a>
+      <a data-seccion="desde-el-concejo" href="desde-el-concejo.html">Concejo</a>
+      <a data-seccion="desde-los-barrios" href="desde-los-barrios.html">Barrios</a>
       <a data-seccion="sabias-que" href="sabias-que.html">¿Sabías que…?</a>
       <a data-seccion="opinion" href="opinion.html">Opinión</a>
       <a data-seccion="servicio-comunal" href="servicio-comunal.html">Servicio comunal</a>
@@ -201,7 +223,7 @@
       <a class="semana__todo" href="agenda.html">Ver la agenda completa <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
     </div>
     <ol class="semana__dias"></ol>
-    <script type="application/json" class="semana__datos">[{"fecha": "2026-10-14", "hasta": "2026-10-24", "actividad": "XXVII Festival Internacional de Música Barroca", "hora": "Varias", "lugar": "Parroquia de Santa Ana, EMAI, Parroquia de Pozos y otros espacios"}, {"fecha": "2026-10-19", "hasta": "", "actividad": "Fuenteovejuna – Elenco de Teatro EMAI", "hora": "6:00 p. m.", "lugar": "Auditorio EMAI"}, {"fecha": "2026-10-22", "hasta": "", "actividad": "Actividad para personas adultas mayores", "hora": "2:00–5:00 p. m.", "lugar": "Biblioteca Pública de Santa Ana"}, {"fecha": "2026-10-24", "hasta": "", "actividad": "Dido & Æneas – Ópera y cierre del Festival Barroco", "hora": "3:30 p. m. y 7:00 p. m.", "lugar": "Auditorio EMAI / Parroquia de Pozos"}, {"fecha": "2026-11-08", "hasta": "", "actividad": "XIII BMW Lindora Run by Powerade", "hora": "Por confirmar", "lugar": "Lindora, Santa Ana"}, {"fecha": "2026-11-14", "hasta": "2026-11-15", "actividad": "Juegos Comunales de Santa Ana", "hora": "Por confirmar", "lugar": "Diferentes espacios del cantón"}]</script>
+    <script type="application/json" class="semana__datos">[{"fecha": "2026-10-14", "hasta": "2026-10-24", "actividad": "XXVII Festival Internacional de Música Barroca", "hora": "Varias", "lugar": "Parroquia de Santa Ana, EMAI, Parroquia de Pozos y otros espacios", "enlace": "", "seccion": ""}, {"fecha": "2026-10-19", "hasta": "", "actividad": "Fuenteovejuna – Elenco de Teatro EMAI", "hora": "6:00 p. m.", "lugar": "Auditorio EMAI", "enlace": "", "seccion": ""}, {"fecha": "2026-10-22", "hasta": "", "actividad": "Actividad para personas adultas mayores", "hora": "2:00–5:00 p. m.", "lugar": "Biblioteca Pública de Santa Ana", "enlace": "", "seccion": ""}, {"fecha": "2026-10-24", "hasta": "", "actividad": "Dido & Æneas – Ópera y cierre del Festival Barroco", "hora": "3:30 p. m. y 7:00 p. m.", "lugar": "Auditorio EMAI / Parroquia de Pozos", "enlace": "", "seccion": ""}, {"fecha": "2026-11-08", "hasta": "", "actividad": "XIII BMW Lindora Run by Powerade", "hora": "Por confirmar", "lugar": "Lindora, Santa Ana", "enlace": "", "seccion": ""}, {"fecha": "2026-11-14", "hasta": "2026-11-15", "actividad": "Juegos Comunales de Santa Ana", "hora": "Por confirmar", "lugar": "Diferentes espacios del cantón", "enlace": "", "seccion": ""}]</script>
   </section>
 
   <section class="edicion wrap" id="titulares" tabindex="-1">
@@ -342,7 +364,7 @@
     </div>
 
 
-  <section class="suscribir suscribir--franja reveal" aria-labelledby="suscribir-franja-titulo">
+  <section class="suscribir suscribir--franja reveal" id="suscribir" aria-labelledby="suscribir-franja-titulo">
     <div class="suscribir__texto">
       <span class="suscribir__chip">Gratis</span>
       <h2 id="suscribir-franja-titulo">Recibí ¡Diay! en tu correo</h2>
@@ -362,11 +384,12 @@
   </section>
 
 
+
   <section class="verif-franja reveal" aria-labelledby="verif-franja-titulo">
     <div class="verif-franja__texto">
       <span class="verif-franja__chip">Beta privada</span>
       <h2 id="verif-franja-titulo">Diay, ¿es cierto?</h2>
-      <p>¿Te llegó un mensaje dudoso por WhatsApp? Mandánoslo y te contamos qué hay de cierto, con las fuentes a la vista. Por ahora es una prueba, solo con código de acceso.</p>
+      <p>¿Te llegó algo y no sabés si es cierto? Un mensaje, una noticia, una publicación o una captura: mandánoslo y te contamos qué hay de cierto, con las fuentes a la vista. Por ahora es una prueba privada, solo con código de acceso.</p>
     </div>
     <div class="verif-franja__acciones">
       <a class="boton" href="../../diay-es-cierto/">
@@ -386,26 +409,26 @@
     <p class="guias__intro">Tarjetas cortas para imprimir o guardar en el celular. Gratis, y sin registrarse.</p>
     <div class="guias__lista">
       <article class="guia-card" data-seccion="servicio-comunal">
-        <img class="guia-card__img" src="../2026-11/img/si-salis-a-manifestarte-01.webp" alt="" width="1080" height="1350" loading="lazy" decoding="async">
+        <img class="guia-card__img" src="../2026-12/img/fiestas-sin-sustos-01.webp" alt="" width="1080" height="1350" loading="lazy" decoding="async">
         <div class="guia-card__texto">
-          <span class="guia-card__meta">Servicio comunal · Noviembre 2026</span>
-          <h3 class="guia-card__titulo">Si salís a manifestarte</h3>
-          <p class="guia-card__desc">La tarjeta de dos caras para imprimir, y el paso a paso de cada cosa. 6 páginas, gratis.</p>
+          <span class="guia-card__meta">Servicio comunal · Diciembre 2026</span>
+          <h3 class="guia-card__titulo">Fiestas sin sustos para tus animales</h3>
+          <p class="guia-card__desc">La tarjeta de dos caras para imprimir, y el paso a paso de cada cosa. 5 páginas, gratis.</p>
           <div class="guia-card__acciones">
-            <a class="guia-card__ver" href="../2026-11/servicio-comunal.html">Ver la guía</a>
-            <a class="guia-card__bajar" href="../2026-11/descargas/si-salis-a-manifestarte.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>Descargar PDF<span class="guia-card__peso"> · 835 KB</span></a>
+            <a class="guia-card__ver" href="../2026-12/servicio-comunal.html">Ver la guía</a>
+            <a class="guia-card__bajar" href="../2026-12/descargas/fiestas-sin-sustos.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>Descargar PDF<span class="guia-card__peso"> · 721 KB</span></a>
           </div>
         </div>
       </article>
       <article class="guia-card" data-seccion="servicio-comunal">
-        <img class="guia-card__img" src="../2026-10/img/como-navegar-la-ia-01.webp" alt="" width="1080" height="1350" loading="lazy" decoding="async">
+        <img class="guia-card__img" src="../2026-12/img/navidad-hecha-en-casa-01.webp" alt="" width="1080" height="1350" loading="lazy" decoding="async">
         <div class="guia-card__texto">
-          <span class="guia-card__meta">Servicio comunal · Octubre 2026</span>
-          <h3 class="guia-card__titulo">Cómo navegar entre la información hecha por IA</h3>
-          <p class="guia-card__desc">La tarjeta de dos caras para imprimir, y el paso a paso de cada herramienta. 6 páginas, gratis.</p>
+          <span class="guia-card__meta">Servicio comunal · Diciembre 2026</span>
+          <h3 class="guia-card__titulo">Navidad hecha en casa</h3>
+          <p class="guia-card__desc">Las cuatro recetas paso a paso, con fotos, para imprimir. 2 páginas, gratis.</p>
           <div class="guia-card__acciones">
-            <a class="guia-card__ver" href="../2026-10/servicio-comunal.html">Ver la guía</a>
-            <a class="guia-card__bajar" href="../2026-10/descargas/como-navegar-la-ia.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>Descargar PDF<span class="guia-card__peso"> · 1039 KB</span></a>
+            <a class="guia-card__ver" href="../2026-12/servicio-comunal-regalos.html">Ver la guía</a>
+            <a class="guia-card__bajar" href="../2026-12/descargas/navidad-hecha-en-casa.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>Descargar PDF<span class="guia-card__peso"> · 1267 KB</span></a>
           </div>
         </div>
       </article>
@@ -419,6 +442,7 @@
         Dejanos tu opinión
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
       </a>
+      <p class="feedback__correo">¿Viste un error o tenés un reclamo formal sobre esta edición? Escribinos a <a href="mailto:info@diaycostarica.com?subject=Sobre%20la%20edici%C3%B3n%20N.%C2%BA%203%20%28Octubre%202026%29">info@diaycostarica.com</a> y lo revisamos.</p>
     </section>
   </section>
 </main>
@@ -458,6 +482,6 @@
 </footer>
 
 
-<script src="../../assets/boletin.js?v=24c41e52" defer></script>
+<script src="../../assets/boletin.js?v=c6c8c37f" defer></script>
 </body>
 </html>

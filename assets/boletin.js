@@ -15,9 +15,60 @@
     toggle.addEventListener('click', function () {
       var actual = root.dataset.theme || 'light';
       var siguiente = actual === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = siguiente;
-      try { localStorage.setItem('diay-theme', siguiente); } catch (e) {}
+      function cambiar() {
+        root.dataset.theme = siguiente;
+        try { localStorage.setItem('diay-theme', siguiente); } catch (e) {}
+      }
+      /* La onda (pedido del equipo, 5 dic 2026): el tema nuevo crece en un circulo
+         desde el boton. Sin View Transitions o con «menos movimiento», cambia de una. */
+      if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        cambiar();
+        return;
+      }
+      var caja = toggle.getBoundingClientRect();
+      var x = caja.left + caja.width / 2, y = caja.top + caja.height / 2;
+      var radio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.classList.add('tema-onda');
+      var t = document.startViewTransition(cambiar);
+      t.ready.then(function () {
+        root.animate(
+          { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + radio + 'px at ' + x + 'px ' + y + 'px)'] },
+          { duration: 620, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' });
+      }).catch(function () {});
+      t.finished.finally(function () { root.classList.remove('tema-onda'); });
     });
+  }
+
+  /* --- Nieve en la portada (zona «nieve» de la campana) -------------
+     Unos copos que bajan despacio detras del logo. Solo si la campana del
+     dia la tiene, nunca con «menos movimiento», menos copos en celular, y
+     quietos cuando la portada no esta a la vista (no gasta bateria).      */
+  var hero = document.querySelector('.hero');
+  if (hero && (' ' + (root.dataset.zonas || '') + ' ').indexOf(' nieve ') >= 0 &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var nieve = document.createElement('div');
+    nieve.className = 'nieve';
+    nieve.setAttribute('aria-hidden', 'true');
+    var cuantos = innerWidth < 700 ? 18 : 40;
+    for (var k = 0; k < cuantos; k++) {
+      var copo = document.createElement('span');
+      copo.className = 'nieve__copo';
+      var tam = 3 + Math.random() * 5;
+      var dura = 9 + Math.random() * 9;
+      copo.style.cssText = '--x:' + (Math.random() * 100).toFixed(2) + '%;--t:' + tam.toFixed(1) + 'px;' +
+        '--o:' + (0.55 + Math.random() * 0.4).toFixed(2) + ';--d:' + dura.toFixed(1) + 's;' +
+        '--r:-' + (Math.random() * dura).toFixed(1) + 's;--deriva:' + ((Math.random() - 0.5) * 80).toFixed(0) + 'px';
+      nieve.appendChild(copo);
+    }
+    hero.insertBefore(nieve, hero.firstChild);
+    var medir = function () { nieve.style.setProperty('--alto', (hero.offsetHeight + 28) + 'px'); };
+    medir();
+    window.addEventListener('resize', medir);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) {
+        nieve.classList.toggle('nieve--quieta', !e[0].isIntersecting);
+      }).observe(hero);
+    }
   }
 
   /* --- Desplegable de secciones -----------------------------------
@@ -39,20 +90,62 @@
     });
   }
 
-  /* --- La barra aparece cuando la portada sale de pantalla --------
-     Solo en la portada de la edicion, donde el logo va a pantalla
-     completa. En el resto de paginas la barra es fija de entrada.   */
-  var flotante = document.querySelector('.masthead--flotante');
+  /* --- Lo que miden las barras de arriba -------------------------
+     La fila de accesos se pega justo debajo de la barra (--alto-barra)
+     y la portada ocupa la pantalla menos las dos (--alto-arriba).    */
+  var barra = document.querySelector('.masthead');
+  var filaAccesos = document.querySelector('.accesos-fila');
   var hero = document.querySelector('.hero');
 
-  if (flotante) {
+  var medirBarras = function () {
+    if (!barra) return;
+    var alto = barra.offsetHeight;
+    root.style.setProperty('--alto-barra', alto + 'px');
+    root.style.setProperty('--alto-arriba', (alto + (filaAccesos ? filaAccesos.offsetHeight : 0)) + 'px');
+  };
+  medirBarras();
+  window.addEventListener('resize', medirBarras);
+
+  /* --- Portada: el logo chico de la barra entra cuando sale el grande */
+  var barraPortada = document.querySelector('.masthead--portada');
+
+  if (barraPortada) {
     if (hero && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (entradas) {
-        flotante.classList.toggle('is-visible', !entradas[0].isIntersecting);
+        barraPortada.classList.toggle('hero-fuera', !entradas[0].isIntersecting);
       }, { rootMargin: '-70% 0px 0px 0px' }).observe(hero);
     } else {
-      flotante.classList.add('is-visible');
+      barraPortada.classList.add('hero-fuera');
     }
+  }
+
+  /* --- Fila de accesos (celular): se esconde al bajar, vuelve al subir
+     Mientras se lee hacia abajo le deja la pantalla a la nota; en cuanto
+     se sube un poco, vuelve. Arriba de todo y con el Menu abierto, se
+     queda. En computadora no se ve (los accesos van en la barra).     */
+  if (filaAccesos) {
+    var ultimoY = window.scrollY;
+    var menuAbierto = function () {
+      var m = document.querySelector('.menu');
+      return m && m.open;
+    };
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      var paso = y - ultimoY;
+      if (Math.abs(paso) < 6) return;
+      var esconder = paso > 0 && y > filaAccesos.offsetHeight + 80 && !menuAbierto();
+      filaAccesos.classList.toggle('accesos-fila--oculta', esconder);
+      ultimoY = y;
+    }, { passive: true });
+  }
+
+  /* --- Fichas plegables (notas largas): en el celular, cerradas ---
+     Vienen abiertas en el HTML (sin JS se lee todo); en el celular se
+     cierran para que la nota no sea una lista eterna, y se abren con
+     un toque. En computadora quedan abiertas. */
+  if (window.matchMedia('(max-width: 760px)').matches) {
+    var fichas = document.querySelectorAll('.fichas--plegables > details[open]');
+    for (var f = 0; f < fichas.length; f++) fichas[f].open = false;
   }
 
   /* --- Portada con paisaje: si no se ve, no se anima --------------
@@ -216,51 +309,87 @@
     var base = new Date();
     var total = 0;
 
-    for (var i = 0; i <= 4; i++) {
-      var dia = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
-      var delDia = datos.filter(function (ev) {
-        return ev.fecha <= iso(dia) && iso(dia) <= (ev.hasta || ev.fecha);
-      });
-      total += delDia.length;
-
+    /* Una tarjeta: el dia (Hoy, o su nombre), y sus eventos o el texto de vacio.
+       `falta` = cuantos dias faltan, para «Lo que viene». */
+    function tarjeta(dia, delDia, esHoy, falta, vacio) {
       var li = document.createElement('li');
-      li.className = 'semana__dia' + (i === 0 ? ' es-hoy' : '');
-      if (i === 0) li.setAttribute('aria-current', 'date');
+      li.className = 'semana__dia' + (esHoy ? ' es-hoy' : '') + (falta ? ' semana__dia--despues' : '');
+      if (esHoy) li.setAttribute('aria-current', 'date');
 
       var fecha = document.createElement('div');
       fecha.className = 'semana__fecha';
       var nombre = document.createElement('span');
-      nombre.textContent = i === 0 ? 'Hoy' : DIAS[dia.getDay()];
+      nombre.textContent = esHoy ? 'Hoy' : DIAS[dia.getDay()];
       var numero = document.createElement('b');
       numero.textContent = dia.getDate();
       var mes = document.createElement('span');
       mes.textContent = MESES[dia.getMonth()];
       fecha.appendChild(nombre); fecha.appendChild(numero); fecha.appendChild(mes);
       li.appendChild(fecha);
+      /* Lo que no es la fecha va junto: en el celular queda a la derecha de la fecha. */
+      var cosas = document.createElement('div');
+      cosas.className = 'semana__cosas';
+      li.appendChild(cosas);
+      if (falta) {
+        var cuanto = document.createElement('p');
+        cuanto.className = 'semana__falta';
+        cuanto.textContent = 'En ' + falta + ' días';
+        cosas.appendChild(cuanto);
+      }
 
       if (delDia.length) {
         delDia.forEach(function (ev) {
           var a = document.createElement('a');
           a.className = 'semana__evento';
-          a.href = enlace;
+          /* Un evento nuestro lleva a su propia nota y con el color de su seccion. */
+          a.href = ev.enlace || enlace;
+          if (ev.seccion) a.setAttribute('data-seccion', ev.seccion);
           [['strong', ev.actividad], ['span', ev.hora], ['span', ev.lugar]].forEach(function (par) {
             if (!par[1]) return;
             var el = document.createElement(par[0]);
             el.textContent = par[1];
             a.appendChild(el);
           });
-          li.appendChild(a);
+          cosas.appendChild(a);
         });
       } else {
-        var vacio = document.createElement('p');
-        vacio.className = 'semana__vacio';
-        vacio.textContent = 'Sin actividades';
-        li.appendChild(vacio);
+        var nada = document.createElement('p');
+        nada.className = 'semana__vacio';
+        nada.textContent = vacio || 'Sin actividades';
+        cosas.appendChild(nada);
       }
-      lista.appendChild(li);
+      return li;
     }
 
-    if (total) semana.hidden = false;
+    var cinco = [];
+    for (var i = 0; i <= 4; i++) {
+      var dia = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+      var delDia = datos.filter(function (ev) {
+        return ev.fecha <= iso(dia) && iso(dia) <= (ev.hasta || ev.fecha);
+      });
+      total += delDia.length;
+      cinco.push([dia, delDia]);
+    }
+
+    /* La franja se ve siempre (pedido del equipo, 5 dic 2026: un dia se escondio y
+       parecio borrada). Si en los cinco dias no hay nada, «Hoy» lo dice y al lado van
+       las proximas actividades, hasta cuatro fechas, con cuantos dias faltan. */
+    var ultimo = iso(cinco[4][0]);
+    var despues = datos.filter(function (ev) { return ev.fecha > ultimo; });
+    if (!total && despues.length) {
+      lista.appendChild(tarjeta(cinco[0][0], [], true, 0, 'Nada esta semana. Esto es lo que viene:'));
+      var fechas = [];
+      despues.forEach(function (ev) { if (fechas.indexOf(ev.fecha) < 0) fechas.push(ev.fecha); });
+      fechas.slice(0, 4).forEach(function (f) {
+        var p = f.split('-');
+        var d = new Date(+p[0], +p[1] - 1, +p[2]);
+        var falta = Math.round((d - new Date(base.getFullYear(), base.getMonth(), base.getDate())) / 864e5);
+        lista.appendChild(tarjeta(d, despues.filter(function (ev) { return ev.fecha === f; }), false, falta));
+      });
+    } else {
+      cinco.forEach(function (par, n) { lista.appendChild(tarjeta(par[0], par[1], n === 0, 0)); });
+    }
+    semana.hidden = false;
   }
 
   /* --- Laminas de una guia: pasar hacia adelante o hacia atras ----
@@ -481,6 +610,75 @@
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('/sw.js').catch(function () {});
+    });
+  }
+
+  /* --- 404: la maquina de escribir --------------------------------
+     El texto ya esta en el HTML (generar_404()): aqui solo se borra y se
+     vuelve a escribir, letra por letra, y al final cae el sello. La
+     direccion pedida entra como texto, nunca como HTML. Con «reducir
+     movimiento» queda quieta y completa. */
+  var maquina = document.querySelector('.maquina[data-escribir]');
+  if (maquina) {
+    var pedida = maquina.querySelector('[data-ruta]');
+    if (pedida) {
+      var ruta = location.pathname || '/';
+      try { ruta = decodeURIComponent(ruta); } catch (e) {}
+      ruta = ruta.slice(0, 80);
+      pedida.textContent = ruta === '/404.html' ? '/esta-pagina' : ruta;
+    }
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var lineas = Array.prototype.slice.call(maquina.querySelectorAll('.m-tecleo'));
+      /* Cada linea guarda desde ya el alto que va a tener escrita: asi la hoja
+         no se encoge y crece mientras se teclea. */
+      lineas.forEach(function (l) { l.style.minHeight = l.offsetHeight + 'px'; });
+      maquina.classList.add('escribiendo');
+      lineas.forEach(function (l) { l.classList.add('m-espera'); });
+      var teclear = function (linea, listo) {
+        var nodos = [];
+        (function juntar(n) {
+          for (var i = 0; i < n.childNodes.length; i++) {
+            var h = n.childNodes[i];
+            if (h.nodeType === 3) nodos.push({ nodo: h, texto: h.textContent });
+            else juntar(h);
+          }
+        })(linea);
+        nodos.forEach(function (x) { x.nodo.textContent = ''; });
+        linea.classList.remove('m-espera');
+        var k = 0, pos = 0;
+        (function paso() {
+          if (k >= nodos.length) { listo(); return; }
+          var x = nodos[k];
+          if (pos < x.texto.length) {
+            pos += 1;
+            x.nodo.textContent = x.texto.slice(0, pos);
+            var letra = x.texto.charAt(pos - 1);
+            setTimeout(paso, (letra === ' ' ? 30 : 14) + Math.random() * 30);
+          } else { k += 1; pos = 0; paso(); }
+        })();
+      };
+      var i = 0;
+      setTimeout(function siguiente() {
+        if (i >= lineas.length) {
+          setTimeout(function () {
+            maquina.classList.remove('escribiendo');
+            lineas.forEach(function (l) { l.style.minHeight = ''; });
+          }, 300);
+          return;
+        }
+        teclear(lineas[i++], function () { setTimeout(siguiente, 320); });
+      }, 650);
+    }
+  }
+
+  /* --- «Salir rapido» de /ayuda/ -----------------------------------
+     Cambia la pagina por Google sin dejarla en el historial: el boton
+     Atras no vuelve aqui. Sin JS, el enlace igual lleva a Google. */
+  var salir = document.querySelector('[data-salir-rapido]');
+  if (salir) {
+    salir.addEventListener('click', function (e) {
+      e.preventDefault();
+      location.replace(salir.href);
     });
   }
 
