@@ -94,10 +94,9 @@
   color-scheme:light;
 }
 
-/* El boletin abre SIEMPRE en modo claro, aunque el sistema este en oscuro:
-   es una decision de la redaccion (septiembre 2026). El oscuro existe, pero
-   solo si la persona lo elige con el boton; boletin.js lo recuerda. Por eso
-   aqui no hay ningun @media (prefers-color-scheme: dark). */
+/* El tema lo pone el <head> en data-theme: el que la persona eligio con el boton
+   (boletin.js lo recuerda) o, si no eligio, el de su sistema. Desde septiembre 2026 abria
+   siempre en claro; el 6 dic 2026 se paso a seguir al sistema, como es lo habitual. Todo el oscuro cuelga de [data-theme="dark"]: no hace falta un @media aqui. */
 /* Modo oscuro elegido con el boton */
 :root[data-theme="dark"]{
   --surface:#0F1115;

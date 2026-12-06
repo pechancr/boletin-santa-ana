@@ -8,8 +8,19 @@
   var root = document.documentElement;
 
   /* --- Modo oscuro ------------------------------------------------
-     Se abre en claro siempre; el oscuro es solo si se elige aqui.    */
+     Sin eleccion guardada sigue al sistema (el <head> ya lo aplico) y
+     cambia con el si la persona lo cambia. El boton manda y se recuerda. */
   var toggle = document.getElementById('themeToggle');
+  if (window.matchMedia) {
+    var sistema = window.matchMedia('(prefers-color-scheme: dark)');
+    var seguir = function (e) {
+      var elegido = null;
+      try { elegido = localStorage.getItem('diay-theme'); } catch (x) {}
+      if (elegido !== 'dark' && elegido !== 'light') root.dataset.theme = e.matches ? 'dark' : 'light';
+    };
+    if (sistema.addEventListener) sistema.addEventListener('change', seguir);
+    else if (sistema.addListener) sistema.addListener(seguir);
+  }
 
   if (toggle) {
     toggle.addEventListener('click', function () {

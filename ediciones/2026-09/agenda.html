@@ -26,10 +26,12 @@
 
 <script>
   /* Se aplica el tema antes de pintar, para que no haya parpadeo al cargar. */
-  try {
-    var t = localStorage.getItem('diay-theme');
-    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
-  } catch (e) {}
+  /* Lo que la persona eligio con el boton manda; si no eligio nada, el del sistema (6 dic 2026). */
+  var t = null;
+  try { t = localStorage.getItem('diay-theme'); } catch (e) {}
+  if (t !== 'dark' && t !== 'light')
+    t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.dataset.theme = t;
   /* Instalar la app: Chrome avisa una sola vez, a veces antes de que cargue
      boletin.js. El evento se guarda aqui y boletin.js lo usa cuando llega. */
   window.addEventListener('beforeinstallprompt', function (e) {
@@ -87,7 +89,7 @@
 
 <link rel="preload" href="../../assets/fuentes/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/boletin.css?v=ae59c392">
+<link rel="stylesheet" href="../../assets/boletin.css?v=b93819f0">
 <link rel="alternate" type="application/rss+xml" title="¡Diay! Santa Ana" href="https://diaycostarica.com/feed.xml">
 </head>
 <body>
@@ -556,6 +558,6 @@
 </footer>
 
 
-<script src="../../assets/boletin.js?v=c6c8c37f" defer></script>
+<script src="../../assets/boletin.js?v=701cd1f0" defer></script>
 </body>
 </html>
