@@ -1,5 +1,5 @@
 /* ¡Diay! Santa Ana — service worker. Lo genera plantilla/generar.py. */
-var VERSION = 'diay-20261206080951';
+var VERSION = 'diay-20261206201218';
 var PRECARGA = ["/", "/ediciones/", "/assets/boletin.css?v=b93819f0", "/assets/boletin.js?v=701cd1f0", "/assets/logo-claro.png", "/assets/logo-oscuro.png", "/assets/icono-192.png", "/assets/fuentes/anton-latin-ext.woff2", "/assets/fuentes/anton-latin.woff2", "/assets/fuentes/inter-latin-ext.woff2", "/assets/fuentes/inter-latin.woff2", "/assets/fuentes/newsreader-italica-latin-ext.woff2", "/assets/fuentes/newsreader-italica-latin.woff2", "/assets/fuentes/newsreader-latin-ext.woff2", "/assets/fuentes/newsreader-latin.woff2", "/ediciones/2026-12/", "/ediciones/2026-12/desde-los-barrios.html", "/ediciones/2026-12/desde-el-concejo.html", "/ediciones/2026-12/otros-territorios.html", "/ediciones/2026-12/entrevista-del-mes.html", "/ediciones/2026-12/sabias-que.html", "/ediciones/2026-12/opinion.html", "/ediciones/2026-12/opinion-otro-camino.html", "/ediciones/2026-12/servicio-comunal.html", "/ediciones/2026-12/servicio-comunal-bienestar-animal.html", "/ediciones/2026-12/servicio-comunal-regalos.html", "/ediciones/2026-12/servicio-comunal-pisav.html", "/ediciones/2026-12/en-alianza.html", "/ediciones/2026-12/agenda.html"];
 
 self.addEventListener('install', function (e) {
