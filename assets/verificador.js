@@ -9,7 +9,9 @@
   var API = 'https://verificador.diaycostarica.com';
   var LLAVE = 'diay-verificador-codigo';
   var MAX_TEXTO = 8000;
-  var MAX_IMAGEN = 5 * 1024 * 1024;
+  var MAX_IMAGEN = 5 * 1024 * 1024; // lo que acepta el servidor, ya limpia
+  var MAX_ORIGINAL = 25 * 1024 * 1024; // lo que se acepta elegir: al limpiarla se achica
+  var LADO_MAX = 2560;
   var TIPOS = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
   var NO_DISPONIBLE = 'Servicio no disponible por el momento.';
   var VUELTAS_MAX = 200;            // unos 10 minutos a 3 segundos
@@ -364,6 +366,46 @@
     p.hidden = !texto;
   }
 
+  // La imagen sale del aparato sin sus datos (#75): se vuelve a dibujar desde los pixeles, asi que
+  // no lleva GPS, modelo del celular ni nada de EXIF/XMP, y el nombre del archivo tampoco sale
+  // (puede decir de quien es). Las muy grandes se achican: una captura se sigue leyendo y el
+  // celular no se queda sin memoria. Si no se puede limpiar, no se envia.
+  function limpiarImagen(archivo) {
+    return new Promise(function (listo, fallo) {
+      var url = URL.createObjectURL(archivo);
+      var img = new Image();
+      img.onerror = function () { URL.revokeObjectURL(url); fallo(new Error('no se pudo leer')); };
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        var k = Math.min(1, LADO_MAX / Math.max(img.naturalWidth, img.naturalHeight));
+        var ancho = Math.max(1, Math.round(img.naturalWidth * k)), alto = Math.max(1, Math.round(img.naturalHeight * k));
+        function dibujar(fondo) {
+          var c = document.createElement('canvas');
+          c.width = ancho; c.height = alto;
+          var x = c.getContext('2d');
+          if (fondo) { x.fillStyle = '#fff'; x.fillRect(0, 0, ancho, alto); }
+          x.drawImage(img, 0, 0, ancho, alto);
+          return c;
+        }
+        function guardar(c, tipo, calidad, siNo) {
+          c.toBlob(function (b) {
+            if (b && b.size <= MAX_IMAGEN && (b.type === tipo || tipo === 'image/webp')) {
+              var ext = b.type === 'image/jpeg' ? 'jpg' : b.type === 'image/webp' ? 'webp' : 'png';
+              return listo(new File([b], 'imagen.' + ext, { type: b.type }));
+            }
+            siNo();
+          }, tipo, calidad);
+        }
+        try {
+          var jpg = function () { guardar(dibujar(true), 'image/jpeg', 0.85, function () { fallo(new Error('muy grande')); }); };
+          if (archivo.type === 'image/jpeg') guardar(dibujar(true), 'image/jpeg', 0.92, jpg);
+          else guardar(dibujar(false), archivo.type === 'image/webp' ? 'image/webp' : 'image/png', 0.92, jpg);
+        } catch (e) { fallo(e); }
+      };
+      img.src = url;
+    });
+  }
+
   function enviar(ev) {
     ev.preventDefault();
     error('v-error-envio', '');
@@ -372,14 +414,22 @@
     if (!texto && !archivo) return error('v-error-envio', 'Escribí un mensaje o adjuntá una imagen.');
     if (texto.length > MAX_TEXTO) return error('v-error-envio', 'El texto es muy largo: el máximo es 8 000 caracteres.');
     if (archivo && TIPOS.indexOf(archivo.type) < 0) return error('v-error-envio', 'La imagen tiene que ser jpg, png, gif o webp.');
-    if (archivo && archivo.size > MAX_IMAGEN) return error('v-error-envio', 'La imagen pesa más de 5 MB.');
+    if (archivo && archivo.size > MAX_ORIGINAL) return error('v-error-envio', 'La imagen pesa más de 25 MB.');
 
     var boton = $('v-enviar');
     boton.disabled = true;
-    var fd = new FormData();
-    if (texto) fd.append('text', texto);
-    if (archivo) fd.append('image', archivo);
+    (archivo ? limpiarImagen(archivo) : Promise.resolve(null)).then(function (limpia) {
+      var fd = new FormData();
+      if (texto) fd.append('text', texto);
+      if (limpia) fd.append('image', limpia, limpia.name);
+      mandar(fd, boton);
+    }, function () {
+      boton.disabled = false;
+      error('v-error-envio', 'No pudimos preparar la imagen para enviarla sin sus datos (ubicación, celular). Probá con una captura de pantalla.');
+    });
+  }
 
+  function mandar(fd, boton) {
     pedir('/v1/jobs', { metodo: 'POST', cuerpo: fd }).then(function (r) {
       boton.disabled = false;
       if (!r.ok) {
@@ -428,11 +478,11 @@
 
     var form = el('form', { clase: 'verif__panel', id: 'v-form-envio', novalidate: true }, [
       el('h2', { texto: 'Mandá tu mensaje' }),
-      el('p', { clase: 'verif__ayuda', texto: 'Pegá el mensaje dudoso y, si querés, adjuntá una captura. Antes de enviar una foto, fijate que no muestre datos personales.' }),
+      el('p', { clase: 'verif__ayuda', texto: 'Pegá el mensaje dudoso y, si querés, adjuntá una captura. Antes de enviar una foto, fijate que no muestre datos personales: la página le quita la ubicación y los datos del celular, pero lo que se ve en la imagen sí se envía.' }),
       el('label', { 'for': 'v-texto', texto: 'Mensaje' }),
       el('textarea', { id: 'v-texto', name: 'text', rows: '7', maxlength: String(MAX_TEXTO) }),
       el('p', { clase: 'verif__cuenta', id: 'v-cuenta' }),
-      el('span', { clase: 'verif__rotulo', texto: 'Imagen (opcional: jpg, png, gif o webp, hasta 5 MB)' }),
+      el('span', { clase: 'verif__rotulo', texto: 'Imagen (opcional: jpg, png, gif o webp, hasta 25 MB)' }),
       el('div', { clase: 'verif__archivo' }, [
         el('input', { id: 'v-imagen', name: 'image', type: 'file', accept: TIPOS.join(','), clase: 'verif__archivo-input' }),
         el('label', { 'for': 'v-imagen', clase: 'boton boton--suave verif__archivo-boton', texto: 'Adjuntar una imagen' }),
