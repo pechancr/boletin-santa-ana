@@ -88,7 +88,7 @@
 
 <link rel="preload" href="../assets/fuentes/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/boletin.css?v=b93819f0">
+<link rel="stylesheet" href="../assets/boletin.css?v=0cf71abc">
 <link rel="alternate" type="application/rss+xml" title="¡Diay! Santa Ana" href="https://diaycostarica.com/feed.xml">
 </head>
 <body>
@@ -140,13 +140,37 @@
   </section>
 
   <section class="elecciones__bloque" aria-labelledby="que-se-elige">
-    <h2 id="que-se-elige">Qué se elige</h2>
+    <h2 id="que-se-elige">Qué se elige y qué hace cada puesto</h2>
+    <p>Antes de votar, o de postularte, vale la pena saber qué hace cada puesto. Todos se eligen el
+    mismo día y por cuatro años, y cada uno tiene un video corto que lo explica.</p>
     <ul class="elecciones__cargos">
-      <li><strong>Alcaldía</strong><span>La persona que dirige la Municipalidad, con dos vicealcaldías.</span></li>
-      <li><strong>Regidurías</strong><span>El Concejo Municipal, que vota el presupuesto, los permisos y el plan regulador. En Santa Ana son 7.</span></li>
-      <li><strong>Sindicaturas</strong><span>Una por distrito: Santa Ana, Salitral, Pozos, Uruca, Piedades y Brasil.</span></li>
-      <li><strong>Concejos de distrito</strong><span>Las personas que llevan las necesidades de cada distrito a la Municipalidad.</span></li>
+      <li class="elecciones__cargo">
+        <strong>Alcaldía</strong>
+        <span>Dirige la Municipalidad: es quien ejecuta. La acompañan dos vicealcaldías, que la sustituyen cuando falta.</span>
+        <ul class="elecciones__hace"><li>Administra la Municipalidad y su personal: nombra, promueve y remueve a quienes trabajan ahí.</li><li>Arma el presupuesto y se lo presenta al Concejo para que lo apruebe.</li><li>Pone en marcha los acuerdos del Concejo, y puede vetarlos.</li><li>Cada marzo rinde cuentas con un informe de labores.</li></ul>
+        <a class="elecciones__video" href="https://www.youtube.com/watch?v=GmH3CYlo6j0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 8.2v7.6l6-3.8z" fill="var(--surface)"/></svg><span><b>Ver el video</b> «Alcaldía» · TSE</span><span class="oculto-visual"> (se abre en YouTube)</span></a>
+      </li>
+      <li class="elecciones__cargo">
+        <strong>Regidurías</strong>
+        <span>Forman el Concejo Municipal: es quien decide. En Santa Ana son 7.</span>
+        <ul class="elecciones__hace"><li>Aprueban el presupuesto y lo que se cobra por los servicios municipales.</li><li>Dictan los reglamentos y las medidas de ordenamiento urbano.</li><li>Aprueban el plan de desarrollo que propone la alcaldía.</li><li>Nombran a quien audita la Municipalidad.</li></ul>
+        <a class="elecciones__video" href="https://www.youtube.com/watch?v=kvpndq3ezKg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 8.2v7.6l6-3.8z" fill="var(--surface)"/></svg><span><b>Ver el video</b> «¿Qué es un Concejo Municipal?» · Municipalidad de Montes de Oca</span><span class="oculto-visual"> (se abre en YouTube)</span></a>
+      </li>
+      <li class="elecciones__cargo">
+        <strong>Sindicaturas</strong>
+        <span>Una persona por distrito, que lleva la voz del distrito al Concejo: Santa Ana, Salitral, Pozos, Uruca, Piedades y Brasil.</span>
+        <ul class="elecciones__hace"><li>Va a las sesiones del Concejo Municipal con voz, pero sin voto.</li><li>Es parte del concejo de su distrito.</li></ul>
+        <a class="elecciones__video" href="https://www.youtube.com/watch?v=kvpndq3ezKg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 8.2v7.6l6-3.8z" fill="var(--surface)"/></svg><span><b>Ver el video</b> «¿Qué es un Concejo Municipal?» · Municipalidad de Montes de Oca</span><span class="oculto-visual"> (se abre en YouTube)</span></a>
+      </li>
+      <li class="elecciones__cargo">
+        <strong>Concejos de distrito</strong>
+        <span>Cinco personas por distrito que vigilan y colaboran de cerca con la Municipalidad. No cobran por hacerlo.</span>
+        <ul class="elecciones__hace"><li>Proponen quién recibe becas, bonos de vivienda y otras ayudas del Estado.</li><li>Recomiendan qué obras del distrito van primero.</li><li>Reciben quejas sobre funcionarios públicos y les dan seguimiento.</li><li>Se reúnen con la alcaldía cada seis meses para planear el trabajo del distrito.</li></ul>
+        <a class="elecciones__video" href="https://www.youtube.com/watch?v=6RAZzBqNrxU" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 8.2v7.6l6-3.8z" fill="var(--surface)"/></svg><span><b>Ver el video</b> «Concejos de Distrito» · TSE</span><span class="oculto-visual"> (se abre en YouTube)</span></a>
+      </li>
     </ul>
+    <p class="elecciones__nota">Fuente: <a href="https://www.tse.go.cr/pdf/normativa/codigomunicipal.pdf" target="_blank" rel="noopener">Código Municipal (Ley 7794), artículos 13, 14, 17, 55 y 57, y Constitución Política, artículo 172</a>.
+    Los videos se abren en YouTube.</p>
   </section>
 
   <section class="elecciones__bloque" aria-labelledby="fechas">

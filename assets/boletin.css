@@ -2811,10 +2811,24 @@ main > .edicion.wrap:last-child > .feedback{margin-bottom:0}
 
 .elecciones__cargos{list-style:none; margin:0; padding:0; display:grid; gap:.75rem;
   grid-template-columns:repeat(auto-fill, minmax(min(100%, 340px), 1fr))}
-.elecciones__cargos li{display:grid; gap:.3rem; padding:1rem 1.1rem; background:var(--surface-2);
+.elecciones__cargos > li{display:grid; gap:.3rem; padding:1rem 1.1rem; background:var(--surface-2);
   border-left:4px solid var(--brand-red); border-radius:0 12px 12px 0}
-.elecciones__cargos strong{font-size:1.05rem}
-.elecciones__cargos span{color:var(--text-muted); font-size:.95rem; line-height:1.5}
+.elecciones__cargos > li > strong{font-size:1.05rem}
+.elecciones__cargos > li > span{color:var(--text-muted); font-size:.95rem; line-height:1.5}
+/* Cada puesto: que hace (lista corta) y su video, que se abre en YouTube (no se incrusta). */
+.elecciones__cargo{align-content:start}
+.elecciones__hace{margin:.35rem 0 .2rem; padding-left:1.1rem; font-size:.95rem; line-height:1.5}
+.elecciones__hace li{margin:0 0 .3rem}
+.elecciones__hace li::marker{color:var(--brand-red)}
+.elecciones__video{display:flex; align-items:center; gap:.6rem; align-self:end; margin-top:.35rem;
+  padding:.55rem .8rem .55rem .55rem; border:2px solid var(--text); border-radius:999px;
+  color:inherit; text-decoration:none; font-size:.85rem; line-height:1.3; transition:background .2s, color .2s}
+.elecciones__video svg{flex:none; width:28px; height:28px; color:var(--brand-red-fuerte)}
+.elecciones__video span{color:inherit}
+.elecciones__video b{display:block; font-size:.92rem}
+.elecciones__video:hover{background:var(--text); color:var(--surface)}
+.elecciones__video:hover svg{color:var(--surface)}
+.elecciones__video:hover svg path{fill:var(--text)}
 
 .elecciones__fechas{list-style:none; margin:0 0 .75rem; padding:0 0 0 1.4rem; border-left:3px solid var(--border)}
 .elecciones__fechas li{position:relative; display:grid; gap:.25rem; margin:0 0 1.1rem}
